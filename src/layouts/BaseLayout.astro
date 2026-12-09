@@ -1,0 +1,62 @@
+---
+import "@/styles/global.css";
+import { Navbar } from "@/components/Navbar";
+import Footer from "@/components/Footer.astro";
+import { FloatingActions } from "@/components/FloatingActions";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  ogType?: "website" | "article";
+  hasMobileBottomBar?: boolean;
+}
+
+const {
+  title,
+  description = "Vendor souvenir kantor, merchandise promosi, tumbler grafir, dan corporate gift box custom terpercaya di Indonesia. Cek katalog, harga grosir bertingkat, dan minta penawaran B2B instan.",
+  canonical,
+  ogType = "website",
+  hasMobileBottomBar = false,
+} = Astro.props;
+
+const fullTitle = title
+  ? `${title} | ${SITE_NAME}`
+  : `${SITE_NAME} — Vendor Souvenir, Merchandise & Corporate Gift Custom`;
+
+const canonicalUrl = canonical ?? `${SITE_URL}${Astro.url.pathname}`;
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <slot name="head" />
+  </head>
+  <body class="flex min-h-screen w-full flex-col font-sans">
+    <Navbar client:load currentPath={currentPath} />
+    <main class="min-w-0 flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <FloatingActions client:load hasMobileBottomBar={hasMobileBottomBar} />
+  </body>
+</html>

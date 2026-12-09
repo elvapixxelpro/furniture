@@ -1,0 +1,124 @@
+---
+import { CheckCircle2, Clock, Gift, Layers, Package } from "lucide-react";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import { GiftSetAddButton } from "@/components/GiftSetAddButton";
+import { GIFT_SETS } from "@/lib/data";
+import { formatRupiah } from "@/lib/format";
+---
+
+<BaseLayout
+  title="Paket Gift Set & Corporate Hampers Custom"
+  description="Kurasi paket Onboarding Kit karyawan baru, Seminar Kit, VIP Executive Box, dan Hampers Perusahaan lengkap dengan box custom dan foam die-cut."
+>
+  <section class="editorial-hero-bg border-b border-[#c5c598]/70 py-8 sm:py-10">
+    <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+      <Breadcrumb items={[{ label: "Paket Gift Set" }]} className="mb-3" />
+      <span class="text-xs font-bold uppercase tracking-wider text-[#717444]">
+        Kurasi Bundel Siap Cetak
+      </span>
+      <h1 class="mt-1 text-2xl font-extrabold tracking-tight text-[#4c392d] sm:text-3xl lg:text-4xl">
+        Paket Gift Set &amp; Corporate Hampers Custom
+      </h1>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#654d3e]">
+        Pilihan 9 paket bundel siap produksi untuk HR Onboarding Kit, perlengkapan seminar,
+        event promosi, hingga bingkisan klien VIP dengan kemasan custom.
+      </p>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-7xl px-5 py-10 sm:px-6 lg:px-8 lg:py-12">
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+      {GIFT_SETS.map((set) => (
+        <article class="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[#c5c598]/70 bg-white shadow-[0_2px_8px_rgba(101,77,62,0.05)] transition-all duration-300 hover:border-[#8d9059] lg:hover:-translate-y-1 lg:hover:shadow-[0_18px_36px_-14px_rgba(101,77,62,0.16)]">
+          <div class="relative aspect-[16/10] overflow-hidden bg-[#f5eecd]">
+            <img
+              src={set.coverImage}
+              alt={set.name}
+              loading="lazy"
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#3b2c23]/65 via-black/10 to-transparent"></div>
+            <div class="absolute inset-x-4 top-3.5 flex items-center justify-between gap-2">
+              <span class="rounded-md bg-[#8d9059] px-2.5 py-1 text-[11px] font-bold text-white shadow-sm">
+                {set.useCase}
+              </span>
+              <span class="rounded-md border border-[#c5c598] bg-[#f5eecd] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#4c392d] shadow-sm">
+                MOQ {set.moq}
+              </span>
+            </div>
+            <div class="absolute bottom-3 left-4">
+              <span class="rounded bg-black/45 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#f5eecd] backdrop-blur-sm">
+                {set.sku}
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-1 flex-col justify-between p-5">
+            <div>
+              <h2 class="line-clamp-2 text-lg font-extrabold leading-snug text-[#4c392d]">
+                {set.name}
+              </h2>
+              <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#755a49]">
+                {set.subtitle}
+              </p>
+
+              <div class="mt-3.5 rounded-xl border border-[#c5c598]/50 bg-[#fcfaf2] p-3 text-xs">
+                <p class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-[#755a49]">
+                  <Package className="h-3.5 w-3.5 text-[#717444]" />
+                  Kemasan
+                </p>
+                <p class="mt-0.5 line-clamp-1 font-semibold text-[#4c392d]" title={set.packaging}>
+                  {set.packaging}
+                </p>
+              </div>
+
+              <div class="mt-3.5">
+                <p class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-[#755a49]">
+                  <Gift className="h-3.5 w-3.5 text-[#717444]" />
+                  Isi Paket (Custom)
+                </p>
+                <ul class="mt-2 space-y-1.5 text-xs text-[#654d3e]">
+                  {set.items.map((it) => (
+                    <li class="flex items-start gap-2">
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#717444]" />
+                      <span class="line-clamp-1">{it}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="mt-3.5 space-y-1 border-t border-[#c5c598]/40 pt-3 text-[11px] text-[#755a49]">
+                <div class="flex items-center gap-1.5">
+                  <Layers className="h-3.5 w-3.5 shrink-0 text-[#717444]" />
+                  <span class="truncate">{set.brandingOptions.join(" • ")}</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <Clock className="h-3.5 w-3.5 shrink-0 text-[#717444]" />
+                  <span class="truncate">{set.productionLeadTime}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 space-y-3 border-t border-[#c5c598]/50 pt-3.5">
+              <div class="flex flex-wrap gap-2">
+                {set.tieredPricing.map((tier) => (
+                  <div class="min-w-[95px] flex-1 rounded-xl border border-[#c5c598]/70 bg-[#fcfaf2] px-2.5 py-2">
+                    <span class="block truncate text-[10px] font-medium text-[#755a49]">
+                      {tier.label}
+                    </span>
+                    <span class="mt-0.5 block text-xs font-extrabold tabular-nums text-[#4c392d]">
+                      {formatRupiah(tier.price)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <GiftSetAddButton client:load giftSet={set} />
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,633 @@
+---
+import {
+  ArrowRight,
+  Award,
+  Building2,
+  CheckCircle2,
+  FileText,
+  HelpCircle,
+  MessageCircle,
+  PackageCheck,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Truck,
+} from "lucide-react";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import FaqAccordion from "@/components/FaqAccordion.astro";
+import ProductCard from "@/components/ProductCard.astro";
+import {
+  CATEGORIES,
+  CLIENT_NAMES,
+  FAQS,
+  GIFT_SETS,
+  ORDER_STEPS,
+  PORTFOLIOS,
+  PRODUCTS,
+} from "@/lib/data";
+import { formatRupiah, getLowestUnitPrice } from "@/lib/format";
+import { buildWhatsAppUrl } from "@/lib/seo";
+
+const featuredProduct = PRODUCTS.find((p) => p.featured) ?? PRODUCTS[0];
+const showcaseProducts = PRODUCTS.slice(0, 6);
+const featuredGiftSets = GIFT_SETS.slice(0, 2);
+const leadPortfolio = PORTFOLIOS[0];
+const otherPortfolios = PORTFOLIOS.slice(1);
+
+const testimonials = [
+  {
+    badge: "Tim HR & People Operations",
+    rating: 5,
+    quote:
+      "Kami memesan 300 box Welcome Onboarding Kit untuk karyawan baru. Digital mockup-nya cepat sekali dan hasil grafir laser tumbler maupun emboss agenda sangat presisi.",
+    name: "Dewi Anggraini",
+    role: "HR Operations Lead — Jakarta",
+  },
+  {
+    badge: "Panitia Seminar Nasional",
+    rating: 5,
+    quote:
+      "Butuh 850 paket seminar kit dalam waktu 7 hari kerja. Tim NusaKado menepati deadline pengiriman ke Bandung dengan kualitas sablon DTF tote bag yang tajam.",
+    name: "Raka Pratama",
+    role: "Ketua Panitia Konferensi — Bandung",
+  },
+  {
+    badge: "Procurement & Branding",
+    rating: 5,
+    quote:
+      "Harga bertingkat di website sangat transparan untuk pengajuan anggaran ke manajemen, plus kelengkapan penawaran resmi PDF dan faktur pajak PPN sangat memudahkan proses PO.",
+    name: "Siti Rahmawati",
+    role: "Procurement Manager — Surabaya",
+  },
+];
+---
+
+<BaseLayout>
+  <!-- Editorial Hero Section -->
+  <section class="editorial-hero-bg border-b border-[#c5c598]/70">
+    <div class="mx-auto max-w-7xl px-5 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
+      <div class="grid items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+        <!-- Left Copy & Search -->
+        <div class="min-w-0 lg:col-span-7">
+          <Breadcrumb items={[]} className="mb-3" />
+          <div class="inline-flex items-center gap-2 rounded-full border border-[#c5c598] bg-[#fcfaf2]/95 px-3.5 py-1.5 text-xs font-semibold text-[#654d3e] shadow-sm backdrop-blur-sm">
+            <span class="h-2 w-2 rounded-full bg-[#8d9059]"></span>
+            Vendor Souvenir, Merchandise &amp; Corporate Gift B2B
+          </div>
+          <h1 class="mt-4 text-[26px] font-extrabold leading-[1.18] tracking-tight text-[#4c392d] sm:text-4xl lg:text-[44px] lg:leading-[1.12]">
+            Souvenir Kantor &amp; Corporate Gift Custom Berkelas untuk Brand Anda
+          </h1>
+          <p class="mt-4 max-w-2xl text-sm leading-relaxed text-[#654d3e] sm:text-base lg:text-[17px]">
+            Cek harga grosir bertingkat secara transparan, pilih metode grafir laser,
+            UV print, emboss, maupun bordir, dan ajukan permintaan penawaran (RFQ) resmi
+            dalam hitungan menit.
+          </p>
+
+          <!-- Quick Actions & Category Chips -->
+          <div class="mt-6 flex flex-wrap items-center gap-2.5">
+            <a
+              href="/produk"
+              class="inline-flex items-center gap-1.5 rounded-full bg-[#8d9059] px-4 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#717444]"
+            >
+              <FileText className="h-3.5 w-3.5" />
+              Minta Penawaran (RFQ)
+            </a>
+            <a
+              href="/paket-gift-set"
+              class="inline-flex items-center gap-1.5 rounded-full border border-[#c5c598] bg-white px-4 py-1.5 text-xs font-semibold text-[#654d3e] transition hover:border-[#8d9059] hover:text-[#4c392d]"
+            >
+              Lihat Paket Gift Set
+            </a>
+            <a
+              href={buildWhatsAppUrl("Halo Sales NusaKado, saya ingin meminta katalog PDF & daftar harga grosir terbaru.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 rounded-full border border-[#8d9059]/60 bg-[#c5c598]/35 px-4 py-1.5 text-xs font-semibold text-[#4c392d] transition hover:bg-[#c5c598]/60"
+            >
+              <MessageCircle className="h-3.5 w-3.5 text-[#717444]" />
+              Minta Katalog via WhatsApp
+            </a>
+          </div>
+
+          <!-- Desktop B2B Metrics -->
+          <div class="mt-7 hidden grid-cols-3 gap-6 border-t border-[#c5c598]/70 pt-6 lg:grid">
+            <div>
+              <p class="text-2xl font-extrabold tabular-nums tracking-tight text-[#4c392d]">500+</p>
+              <p class="mt-0.5 text-xs text-[#654d3e]">Korporasi, kampus &amp; instansi terlayani</p>
+            </div>
+            <div>
+              <p class="text-2xl font-extrabold tabular-nums tracking-tight text-[#4c392d]">&lt; 15 Menit</p>
+              <p class="mt-0.5 text-xs text-[#654d3e]">Respon penawaran awal jam kerja</p>
+            </div>
+            <div>
+              <p class="text-2xl font-extrabold tabular-nums tracking-tight text-[#4c392d]">MOQ 25+</p>
+              <p class="mt-0.5 text-xs text-[#654d3e]">Fleksibel untuk custom logo &amp; box</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Featured Product Image Card -->
+        {featuredProduct && (
+          <div class="min-w-0 lg:col-span-5">
+            <div class="group overflow-hidden rounded-3xl border border-[#c5c598] bg-white p-2 shadow-[0_20px_48px_-16px_rgba(101,77,62,0.18)] transition-all duration-300 lg:hover:-translate-y-0.5">
+              <a
+                href={`/produk/${featuredProduct.slug}`}
+                class="relative block aspect-[4/3] overflow-hidden rounded-2xl bg-[#f5eecd]"
+              >
+                <img
+                  src={featuredProduct.coverImage}
+                  alt={featuredProduct.name}
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#3b2c23]/45 via-transparent to-transparent"></div>
+                <div class="absolute left-4 top-4 flex items-center gap-2">
+                  <span class="rounded-md bg-[#8d9059] px-2.5 py-1 text-[11px] font-bold text-white shadow-sm">
+                    Produk Terlaris B2B
+                  </span>
+                  <span class="rounded-md bg-[#f5eecd] px-2.5 py-1 font-mono text-[11px] font-bold text-[#4c392d] shadow-sm">
+                    MOQ {featuredProduct.moq}
+                  </span>
+                </div>
+              </a>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- B2B Value Strip -->
+  <section class="border-b border-[#c5c598]/60 bg-white py-8 sm:py-10">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-5 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:gap-5 lg:px-8">
+      <div class="flex items-start gap-3.5 rounded-2xl border border-[#c5c598]/60 bg-[#fcfaf2] p-4 lg:p-5">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f5eecd] text-[#654d3e] ring-1 ring-[#c5c598]">
+          <Sparkles className="h-5 w-5" />
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-[#4c392d]">Gratis Digital Mockup</h3>
+          <p class="mt-1 text-xs leading-relaxed text-[#755a49]">
+            Pratinjau posisi &amp; skala logo pada produk sebelum masuk tahap produksi.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3.5 rounded-2xl border border-[#c5c598]/60 bg-[#fcfaf2] p-4 lg:p-5">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#c5c598]/45 text-[#575933] ring-1 ring-[#c5c598]">
+          <Award className="h-5 w-5" />
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-[#4c392d]">Harga Grosir Bertingkat</h3>
+          <p class="mt-1 text-xs leading-relaxed text-[#755a49]">
+            Tier harga transparan untuk 30, 100, hingga ≥ 500 unit dalam satu klik.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3.5 rounded-2xl border border-[#c5c598]/60 bg-[#fcfaf2] p-4 lg:p-5">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f5eecd] text-[#717444] ring-1 ring-[#c5c598]">
+          <ShieldCheck className="h-5 w-5" />
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-[#4c392d]">Quotation &amp; Faktur PPN</h3>
+          <p class="mt-1 text-xs leading-relaxed text-[#755a49]">
+            Siap melampirkan dokumen legalitas perusahaan, PO, dan Faktur Pajak.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3.5 rounded-2xl border border-[#c5c598]/60 bg-[#fcfaf2] p-4 lg:p-5">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#c5c598]/45 text-[#654d3e] ring-1 ring-[#c5c598]">
+          <Truck className="h-5 w-5" />
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-[#4c392d]">QC Ketat &amp; Kirim Nasional</h3>
+          <p class="mt-1 text-xs leading-relaxed text-[#755a49]">
+            Pengecekan tiap unit &amp; pengiriman aman ke seluruh kota di Indonesia.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Kategori Produk Unggulan (PRD Section 4A) -->
+  <section class="mx-auto max-w-7xl px-5 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#717444]">
+          Taksonomi Kategori
+        </span>
+        <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-[#4c392d] sm:text-3xl">
+          Kategori Souvenir &amp; Merchandise Custom
+        </h2>
+        <p class="mt-1.5 text-sm text-[#755a49]">
+          Pilih kategori barang sesuai kebutuhan branding, onboarding, atau acara instansi Anda.
+        </p>
+      </div>
+      <a
+        href="/produk"
+        class="inline-flex items-center gap-1.5 text-sm font-bold text-[#654d3e] hover:text-[#8d9059]"
+      >
+        Lihat Seluruh Katalog ({PRODUCTS.length})
+        <ArrowRight className="h-4 w-4" />
+      </a>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+      {CATEGORIES.map((cat) => (
+        <a
+          href={
+            cat.name === "Gift Set & Packaging"
+              ? "/paket-gift-set"
+              : `/produk?kategori=${encodeURIComponent(cat.name)}`
+          }
+          class="group flex items-center gap-4 overflow-hidden rounded-2xl border border-[#c5c598]/70 bg-white p-4 shadow-sm transition-all duration-200 hover:border-[#8d9059] hover:shadow-md"
+        >
+          <div class="h-20 w-24 shrink-0 overflow-hidden rounded-xl bg-[#f5eecd]">
+            <img
+              src={cat.image}
+              alt={cat.name}
+              loading="lazy"
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+          <div class="min-w-0 flex-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#717444]">
+              {cat.tagline}
+            </span>
+            <h3 class="mt-0.5 text-base font-extrabold text-[#4c392d] group-hover:text-[#717444]">
+              {cat.name}
+            </h3>
+            <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-[#755a49]">
+              {cat.itemsSummary}
+            </p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Katalog Produk Unggulan -->
+  <section class="border-y border-[#c5c598]/60 bg-[#f5eecd]/70 py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#654d3e]">
+            Best Seller Korporat
+          </span>
+          <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-[#4c392d] sm:text-3xl">
+            Produk Pilihan &amp; Harga Grosir
+          </h2>
+          <p class="mt-1.5 text-sm text-[#755a49]">
+            Klik produk untuk melihat tabel harga bertingkat dan simulasi kalkulator RFQ.
+          </p>
+        </div>
+        <a
+          href="/produk"
+          class="inline-flex items-center gap-1.5 text-sm font-bold text-[#654d3e] hover:text-[#8d9059]"
+        >
+          Buka Filter Katalog Lengkap
+          <ArrowRight className="h-4 w-4" />
+        </a>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        {showcaseProducts.map((product) => (
+          <ProductCard product={product} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Paket Gift Set Siap Pakai -->
+  <section class="border-b border-[#c5c598]/60 bg-white py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#717444]">
+            Kurasi Bundel Siap Cetak
+          </span>
+          <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-[#4c392d] sm:text-3xl">
+            Paket Gift Set &amp; Hampers Perusahaan
+          </h2>
+          <p class="mt-1.5 max-w-2xl text-sm text-[#755a49]">
+            Solusi praktis untuk Onboarding Karyawan, Seminar Kit, hingga VIP Executive Box
+            dengan kemasan custom dan foam die-cut.
+          </p>
+        </div>
+        <a
+          href="/paket-gift-set"
+          class="inline-flex items-center gap-1.5 text-sm font-bold text-[#654d3e] hover:text-[#8d9059]"
+        >
+          Lihat Semua Paket ({GIFT_SETS.length})
+          <ArrowRight className="h-4 w-4" />
+        </a>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+        {featuredGiftSets.map((set) => (
+          <article class="flex flex-col overflow-hidden rounded-2xl border border-[#c5c598]/70 bg-[#fcfaf2] shadow-sm sm:flex-row">
+            <div class="aspect-[16/10] shrink-0 overflow-hidden bg-[#f5eecd] sm:aspect-auto sm:w-56">
+              <img
+                src={set.coverImage}
+                alt={set.name}
+                loading="lazy"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="rounded-md bg-[#c5c598]/55 px-2.5 py-0.5 text-[11px] font-bold text-[#4c392d]">
+                    {set.useCase}
+                  </span>
+                  <span class="font-mono text-[11px] font-bold text-[#755a49]">
+                    MOQ {set.moq}
+                  </span>
+                </div>
+                <h3 class="mt-2 text-lg font-extrabold text-[#4c392d]">{set.name}</h3>
+                <p class="mt-1 text-xs leading-relaxed text-[#755a49]">{set.subtitle}</p>
+                <ul class="mt-3 space-y-1 text-xs text-[#654d3e]">
+                  {set.items.slice(0, 3).map((item) => (
+                    <li class="flex items-center gap-1.5">
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#717444]" />
+                      <span class="truncate">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class="mt-4 flex items-center justify-between border-t border-[#c5c598]/50 pt-3.5">
+                <div>
+                  <span class="block text-[10px] font-semibold uppercase text-[#8d9059]">
+                    Mulai dari
+                  </span>
+                  <span class="text-base font-extrabold tabular-nums text-[#4c392d]">
+                    {formatRupiah(getLowestUnitPrice(set.tieredPricing))}
+                    <span class="text-xs font-medium text-[#755a49]">/paket</span>
+                  </span>
+                </div>
+                <a
+                  href="/paket-gift-set"
+                  class="inline-flex items-center gap-1.5 rounded-xl bg-[#654d3e] px-4 py-2 text-xs font-bold text-[#f5eecd] transition hover:bg-[#8d9059] hover:text-white"
+                >
+                  Detail Paket
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Proof Klien Korporat + Portofolio Produksi -->
+  <section class="border-b border-[#c5c598]/60 bg-[#f5eecd]/70 py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+      <!-- Client Logos Strip -->
+      <div class="rounded-2xl border border-[#c5c598]/70 bg-white p-6 shadow-sm">
+        <p class="text-center text-xs font-bold uppercase tracking-wider text-[#755a49]">
+          Dipercaya oleh Tim Procurement, HR &amp; Marketing dari Berbagai Industri
+        </p>
+        <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:gap-4">
+          {CLIENT_NAMES.map((client) => (
+            <div class="flex items-center justify-center gap-2 rounded-xl border border-[#c5c598]/40 bg-[#fcfaf2] px-3 py-3 text-center text-xs font-bold text-[#4c392d]">
+              <Building2 className="h-3.5 w-3.5 shrink-0 text-[#717444]" />
+              <span class="truncate">{client}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Portfolio Asymmetric Split -->
+      <div class="mt-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#654d3e]">
+            Portofolio Hasil Produksi
+          </span>
+          <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-[#4c392d] sm:text-3xl">
+            Rekam Jejak Cetak, Grafir &amp; Packaging Nyata
+          </h2>
+        </div>
+        <a
+          href="/portofolio"
+          class="inline-flex items-center gap-1.5 text-sm font-bold text-[#654d3e] hover:text-[#8d9059]"
+        >
+          Lihat Semua Portofolio
+          <ArrowRight className="h-4 w-4" />
+        </a>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch lg:gap-7">
+        {leadPortfolio && (
+          <article class="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#c5c598]/70 bg-white shadow-sm lg:col-span-6">
+            <div class="aspect-[16/10] overflow-hidden bg-[#f5eecd] lg:flex-1">
+              <img
+                src={leadPortfolio.image}
+                alt={leadPortfolio.title}
+                loading="lazy"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div class="p-5 sm:p-6">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="rounded-md bg-[#f5eecd] px-2.5 py-1 font-bold text-[#4c392d]">
+                  {leadPortfolio.industry} • {leadPortfolio.city}
+                </span>
+                <span class="rounded-md bg-[#c5c598]/45 px-2.5 py-1 font-semibold text-[#575933]">
+                  {leadPortfolio.quantity}
+                </span>
+              </div>
+              <h3 class="mt-3 text-xl font-extrabold text-[#4c392d]">
+                {leadPortfolio.title}
+              </h3>
+              <p class="mt-1 text-xs font-semibold text-[#755a49]">
+                Klien: {leadPortfolio.client} • {leadPortfolio.brandingMethod}
+              </p>
+              <p class="mt-3 text-sm leading-relaxed text-[#654d3e]">
+                {leadPortfolio.summary}
+              </p>
+            </div>
+          </article>
+        )}
+
+        <div class="grid min-w-0 grid-cols-1 gap-5 lg:col-span-6 lg:grid-rows-3">
+          {otherPortfolios.map((port) => (
+            <article class="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#c5c598]/70 bg-white shadow-sm transition hover:border-[#8d9059] sm:flex-row">
+              <div class="aspect-[16/10] shrink-0 overflow-hidden bg-[#f5eecd] sm:aspect-auto sm:w-44 lg:w-48">
+                <img
+                  src={port.image}
+                  alt={port.title}
+                  loading="lazy"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+              <div class="flex min-w-0 flex-1 flex-col justify-center p-5">
+                <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                  <span class="rounded-md bg-[#f5eecd] px-2 py-0.5 font-bold text-[#4c392d]">
+                    {port.city} • {port.brandingMethod}
+                  </span>
+                  <span class="rounded-md bg-[#c5c598]/45 px-2 py-0.5 font-semibold text-[#575933]">
+                    {port.quantity}
+                  </span>
+                </div>
+                <h3 class="mt-2 text-base font-bold text-[#4c392d]">{port.title}</h3>
+                <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-[#654d3e]">
+                  {port.summary}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimoni Klien (Langsung di bawah Portofolio) -->
+  <section class="border-b border-[#c5c598]/60 bg-white py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#717444]">
+          Testimoni Klien Korporat
+        </span>
+        <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-[#4c392d] sm:text-3xl">
+          Kepuasan Kualitas Cetak &amp; Ketepatan Waktu
+        </h2>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
+        {testimonials.map((item) => (
+          <div class="flex flex-col justify-between rounded-2xl border border-[#c5c598]/70 bg-[#fcfaf2] p-6 shadow-sm transition hover:border-[#8d9059] hover:bg-white">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <PackageCheck className="h-4 w-4 text-[#717444]" />
+                  <span class="text-xs font-semibold text-[#654d3e]">
+                    {item.badge}
+                  </span>
+                </div>
+                <div
+                  class="flex items-center gap-0.5"
+                  aria-label={`Rating ${item.rating} dari 5 bintang`}
+                >
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star
+                      className={`h-3.5 w-3.5 ${
+                        i < item.rating
+                          ? "fill-[#8d9059] text-[#8d9059]"
+                          : "text-[#c5c598]"
+                      }`}
+                    />
+                  ))}
+                  <span class="ml-1 font-mono text-[11px] font-bold text-[#755a49]">
+                    {item.rating}.0
+                  </span>
+                </div>
+              </div>
+              <p class="mt-3.5 text-sm leading-relaxed text-[#4c392d]">
+                &ldquo;{item.quote}&rdquo;
+              </p>
+            </div>
+            <div class="mt-5 border-t border-[#c5c598]/50 pt-3.5">
+              <p class="text-sm font-bold text-[#4c392d]">{item.name}</p>
+              <p class="text-xs text-[#755a49]">{item.role}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Pengadaan Souvenir & Corporate Gift -->
+  <section class="border-b border-[#c5c598]/60 bg-[#f5eecd]/70 py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#717444]">
+            <HelpCircle className="h-3.5 w-3.5" />
+            Pertanyaan Umum (FAQ)
+          </span>
+          <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-[#4c392d] sm:text-3xl">
+            Informasi MOQ, Sampel, Faktur PPN &amp; Pengiriman
+          </h2>
+        </div>
+        <a
+          href="/cara-pesan"
+          class="inline-flex items-center gap-1.5 text-sm font-bold text-[#654d3e] hover:text-[#8d9059]"
+        >
+          Lihat Panduan Lengkap
+          <ArrowRight className="h-4 w-4" />
+        </a>
+      </div>
+
+      <div class="mt-8">
+        <FaqAccordion items={FAQS} cardBg="bg-white" columns={1} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Alur Pemesanan B2B (4 Langkah) -->
+  <section class="border-b border-[#c5c598]/60 bg-white py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#717444]">
+            Alur Pemesanan B2B
+          </span>
+          <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-[#4c392d] sm:text-3xl">
+            4 Langkah Mudah Pesan Merchandise Custom
+          </h2>
+        </div>
+        <a
+          href="/cara-pesan"
+          class="inline-flex items-center gap-1.5 text-sm font-bold text-[#654d3e] hover:text-[#8d9059]"
+        >
+          Panduan Lengkap &amp; FAQ
+          <ArrowRight className="h-4 w-4" />
+        </a>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        {ORDER_STEPS.map((st) => (
+          <div class="rounded-2xl border border-[#c5c598]/70 bg-[#fcfaf2] p-6">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#654d3e] font-mono text-xs font-extrabold text-[#f5eecd]">
+              {st.step}
+            </span>
+            <h3 class="mt-4 text-base font-extrabold text-[#4c392d]">{st.title}</h3>
+            <p class="mt-2 text-xs leading-relaxed text-[#755a49]">{st.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Penawaran -->
+  <section class="mx-auto max-w-7xl px-5 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <div class="relative flex flex-col items-start justify-between gap-7 overflow-hidden rounded-3xl bg-[#654d3e] bg-[radial-gradient(circle_at_top_right,rgba(141,144,89,0.32),transparent_48%),radial-gradient(circle_at_bottom_left,rgba(245,238,205,0.14),transparent_45%)] p-6 text-[#f5eecd] shadow-[0_20px_48px_-16px_rgba(101,77,62,0.38)] sm:p-8 lg:flex-row lg:items-center lg:p-12">
+      <div class="max-w-xl">
+        <h2 class="text-xl font-extrabold leading-snug text-white sm:text-3xl">
+          Siap Mengajukan Penawaran Souvenir atau Corporate Gift Custom?
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-[#f5eecd]/85">
+          Susun daftar produk di Keranjang RFQ atau konsultasikan kebutuhan anggaran,
+          mockup logo, dan deadline acara langsung dengan tim sales B2B kami.
+        </p>
+      </div>
+      <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+        <a
+          href="/rfq-cart"
+          class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#f5eecd] px-6 py-3 text-sm font-bold text-[#4c392d] transition hover:bg-[#c5c598]"
+        >
+          <FileText className="h-4 w-4" />
+          Buka Keranjang RFQ
+        </a>
+        <a
+          href={buildWhatsAppUrl("Halo Sales NusaKado, saya ingin konsultasi pengadaan souvenir/corporate gift.")}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-[#c5c598]/40 bg-[#8d9059] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#717444]"
+        >
+          <MessageCircle className="h-4 w-4 text-[#f5eecd]" />
+          Konsultasi WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

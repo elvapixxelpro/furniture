@@ -1,0 +1,31 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import { ProductCatalogClient } from "@/components/ProductCatalogClient";
+import { PRODUCTS } from "@/lib/data";
+---
+
+<BaseLayout
+  title="Katalog Produk Souvenir & Merchandise Custom"
+  description="Jelajahi katalog lengkap tumbler grafir, notebook kulit, tote bag kanvas, gadget custom, dan kemasan corporate gift box dengan harga grosir bertingkat."
+>
+  <section class="editorial-hero-bg border-b border-[#c5c598]/70 py-8 sm:py-10">
+    <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+      <Breadcrumb items={[{ label: "Katalog Produk" }]} className="mb-3" />
+      <span class="text-xs font-bold uppercase tracking-wider text-[#717444]">
+        Katalog Produk B2B
+      </span>
+      <h1 class="mt-1 text-2xl font-extrabold tracking-tight text-[#4c392d] sm:text-3xl lg:text-4xl">
+        Katalog Souvenir &amp; Merchandise Custom
+      </h1>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#654d3e]">
+        Filter produk berdasarkan kategori barang, rentang harga satuan, metode cetak,
+        MOQ, maupun kebutuhan acara perusahaan Anda.
+      </p>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-7xl px-5 py-9 sm:px-6 sm:py-10 lg:px-8">
+    <ProductCatalogClient client:load products={PRODUCTS} />
+  </div>
+</BaseLayout>

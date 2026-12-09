@@ -1,0 +1,68 @@
+---
+import { Camera } from "lucide-react";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import { ArticleCatalogClient } from "@/components/ArticleCatalogClient";
+import { ARTICLES, PORTFOLIOS } from "@/lib/data";
+---
+
+<BaseLayout
+  title="Blog, Panduan B2B & Inspirasi Merchandise"
+  description="Artikel panduan memilih merchandise seminar, perbandingan teknik cetak UV Print vs Grafir Laser, onboarding kit karyawan, dan souvenir ramah lingkungan."
+>
+  <section class="editorial-hero-bg border-b border-[#c5c598]/70 py-8 sm:py-10">
+    <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+      <Breadcrumb items={[{ label: "Artikel & Panduan" }]} className="mb-3" />
+      <span class="text-xs font-bold uppercase tracking-wider text-[#717444]">
+        Blog &amp; Edukasi B2B
+      </span>
+      <h1 class="mt-1 text-2xl font-extrabold tracking-tight text-[#4c392d] sm:text-3xl lg:text-4xl">
+        Artikel &amp; Panduan Merchandise Custom
+      </h1>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#654d3e]">
+        Wawasan praktis untuk tim HR, procurement, marketing, dan panitia event dalam
+        memilih material, teknik branding, dan anggaran souvenir perusahaan.
+      </p>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-7xl px-5 py-8 sm:px-6 lg:px-8 lg:py-10">
+    <ArticleCatalogClient client:load articles={ARTICLES} />
+
+    <!-- Galeri Hasil Produksi -->
+    <section class="mt-12 rounded-3xl border border-[#c5c598]/70 bg-white p-5 shadow-sm sm:mt-14 sm:p-8">
+      <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#717444]">
+        <Camera className="h-4 w-4" />
+        Galeri Hasil Produksi
+      </div>
+      <h2 class="mt-1 text-xl font-extrabold text-[#4c392d] sm:text-2xl">
+        Detail Finishing Cetak, Grafir &amp; Packaging Custom
+      </h2>
+      <p class="mt-1 text-sm text-[#755a49]">
+        Referensi nyata hasil pengerjaan merchandise perusahaan untuk berbagai industri.
+      </p>
+
+      <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {PORTFOLIOS.map((port) => (
+          <figure class="overflow-hidden rounded-2xl border border-[#c5c598]/70 bg-[#fcfaf2]">
+            <div class="aspect-[4/3] overflow-hidden bg-[#f5eecd]">
+              <img
+                src={port.image}
+                alt={port.title}
+                loading="lazy"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <figcaption class="p-4">
+              <span class="text-[11px] font-bold text-[#717444]">
+                {port.city} • {port.quantity}
+              </span>
+              <p class="mt-1 text-sm font-bold text-[#4c392d]">{port.title}</p>
+              <p class="mt-1 text-xs text-[#755a49]">{port.brandingMethod}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

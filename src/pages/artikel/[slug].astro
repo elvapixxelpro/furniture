@@ -1,0 +1,109 @@
+---
+import { ArrowRight, CheckCircle2, Clock } from "lucide-react";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import { ARTICLES, getProductBySlug } from "@/lib/data";
+
+export function getStaticPaths() {
+  return ARTICLES.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const relatedProduct = article.relatedProductSlug
+  ? getProductBySlug(article.relatedProductSlug)
+  : undefined;
+---
+
+<BaseLayout title={article.title} description={article.excerpt} ogType="article">
+  <div class="mx-auto max-w-4xl px-5 py-10 sm:px-6 lg:px-8">
+    <Breadcrumb
+      items={[
+        { label: "Artikel & Panduan", href: "/artikel" },
+        { label: article.category },
+        { label: article.title },
+      ]}
+    />
+
+    <article class="mt-6 overflow-hidden rounded-3xl border border-[#c5c598]/70 bg-white shadow-sm">
+      <div class="aspect-[16/9] overflow-hidden bg-[#f5eecd] lg:max-h-[440px]">
+        <img
+          src={article.coverImage}
+          alt={article.title}
+          class="h-full w-full object-cover"
+        />
+      </div>
+
+      <div class="p-5 sm:p-10">
+        <div class="flex flex-wrap items-center gap-3 text-xs text-[#755a49]">
+          <span class="rounded-md bg-[#f5eecd] px-3 py-1 font-bold text-[#654d3e]">
+            {article.category}
+          </span>
+          <span class="inline-flex items-center gap-1">
+            <Clock className="h-3.5 w-3.5" />
+            {article.readTime}
+          </span>
+          <span>• {article.author}</span>
+        </div>
+
+        <h1 class="mt-4 text-2xl font-extrabold leading-tight text-[#4c392d] sm:text-4xl">
+          {article.title}
+        </h1>
+        <p class="mt-4 text-sm leading-relaxed text-[#654d3e] sm:text-base">
+          {article.excerpt}
+        </p>
+
+        <div class="mt-6 rounded-2xl border border-[#c5c598]/70 bg-[#fcfaf2] p-5">
+          <h2 class="text-sm font-bold uppercase tracking-wide text-[#4c392d]">
+            Poin Ringkas Artikel
+          </h2>
+          <ul class="mt-3 space-y-2.5 text-sm text-[#654d3e]">
+            {article.highlights.map((item) => (
+              <li class="flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#717444]" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="mt-8 space-y-6">
+          {article.sections.map((sec) => (
+            <section>
+              <h2 class="text-lg font-bold text-[#4c392d] sm:text-xl">{sec.heading}</h2>
+              <p class="mt-2 text-sm leading-relaxed text-[#654d3e] sm:text-base">
+                {sec.body}
+              </p>
+            </section>
+          ))}
+        </div>
+
+        {relatedProduct && (
+          <div class="mt-10 flex flex-col gap-5 rounded-2xl bg-[#654d3e] p-6 text-[#f5eecd] sm:flex-row sm:items-center">
+            <img
+              src={relatedProduct.coverImage}
+              alt={relatedProduct.name}
+              class="aspect-[16/10] w-full rounded-xl object-cover sm:w-44"
+            />
+            <div class="flex-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#c5c598]">
+                Produk Terkait Artikel Ini
+              </span>
+              <h3 class="mt-1 text-lg font-extrabold text-white">{relatedProduct.name}</h3>
+              <p class="mt-1.5 text-sm text-[#f5eecd]/85">{relatedProduct.subtitle}</p>
+              <a
+                href={`/produk/${relatedProduct.slug}`}
+                class="mt-4 inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#f5eecd] px-5 py-2.5 text-sm font-bold text-[#4c392d] hover:bg-[#c5c598]"
+              >
+                Lihat Spesifikasi &amp; Harga Grosir
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        )}
+      </div>
+    </article>
+  </div>
+</BaseLayout>

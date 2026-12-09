@@ -1,0 +1,30 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import { RfqCartClient } from "@/components/RfqCartClient";
+---
+
+<BaseLayout
+  title="Keranjang Penawaran (RFQ)"
+  description="Ringkasan item souvenir dan corporate gift yang Anda pilih untuk diajukan sebagai Request for Quotation (RFQ) ke tim sales NusaKado."
+>
+  <section class="editorial-hero-bg border-b border-[#c5c598]/70 py-8 sm:py-10">
+    <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+      <Breadcrumb items={[{ label: "Keranjang Penawaran (RFQ)" }]} className="mb-3" />
+      <span class="text-xs font-bold uppercase tracking-wider text-[#717444]">
+        Request for Quotation
+      </span>
+      <h1 class="mt-1 text-2xl font-extrabold tracking-tight text-[#4c392d] sm:text-3xl lg:text-4xl">
+        Keranjang Penawaran (RFQ)
+      </h1>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#654d3e]">
+        Atur jumlah produk yang dibutuhkan lalu kirim ringkasan permintaan penawaran resmi
+        secara instan via WhatsApp atau Email tanpa perlu registrasi akun.
+      </p>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-7xl px-5 py-10 sm:px-6 lg:px-8 lg:py-12">
+    <RfqCartClient client:load />
+  </div>
+</BaseLayout>

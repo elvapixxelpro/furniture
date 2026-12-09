@@ -1,0 +1,270 @@
+---
+import {
+  Camera,
+  CheckCircle2,
+  Clock,
+  FileCode2,
+  Layers,
+  Package,
+  Ruler,
+  Scale,
+} from "lucide-react";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import ProductCard from "@/components/ProductCard.astro";
+import { ProductPriceCalculator } from "@/components/ProductPriceCalculator";
+import { PRODUCTS, getAllProducts } from "@/lib/data";
+import { formatRupiah, getLowestUnitPrice } from "@/lib/format";
+import { buildProductJsonLd, SITE_URL } from "@/lib/seo";
+
+export function getStaticPaths() {
+  return getAllProducts().map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+const productJsonLd = buildProductJsonLd(product);
+const lowestPrice = getLowestUnitPrice(product.tieredPricing);
+const relatedProducts = PRODUCTS.filter((p) => p.id !== product.id).slice(0, 3);
+---
+
+<BaseLayout
+  title={`${product.name} — Katalog Custom`}
+  description={`${product.subtitle} SKU: ${product.sku}. MOQ ${product.moq} pcs, grosir mulai ${formatRupiah(lowestPrice)}.`}
+  canonical={`${SITE_URL}/produk/${product.slug}`}
+  hasMobileBottomBar={true}
+>
+  <Fragment slot="head">
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(productJsonLd)}
+    />
+  </Fragment>
+
+  <div class="pb-28 lg:pb-16">
+    <!-- Top Editorial Split Header -->
+    <section class="editorial-hero-bg border-b border-[#c5c598]/70">
+      <div class="mx-auto max-w-7xl px-5 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
+        <Breadcrumb
+          items={[
+            { label: "Katalog Produk", href: "/produk" },
+            {
+              label: product.category,
+              href: `/produk?kategori=${encodeURIComponent(product.category)}`,
+            },
+            { label: product.name },
+          ]}
+        />
+
+        <div class="mt-5 grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+          <div class="min-w-0 lg:col-span-7">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded-md bg-white px-3 py-1 font-mono text-xs font-bold text-[#4c392d] ring-1 ring-[#c5c598]">
+                SKU: {product.sku}
+              </span>
+              <span class="rounded-md bg-[#8d9059] px-3 py-1 text-xs font-bold text-white">
+                {product.category}
+              </span>
+              <span class="rounded-md bg-[#c5c598]/45 px-3 py-1 font-mono text-xs font-bold text-[#4c392d] ring-1 ring-[#c5c598]">
+                MOQ {product.moq} pcs
+              </span>
+            </div>
+
+            <h1 class="mt-4 text-2xl font-extrabold leading-tight tracking-tight text-[#4c392d] sm:text-3xl lg:text-4xl">
+              {product.name}
+            </h1>
+            <p class="mt-3 text-sm leading-relaxed text-[#654d3e] sm:text-base">
+              {product.subtitle}
+            </p>
+
+            <div class="mt-6 grid grid-cols-1 gap-3.5 rounded-2xl border border-[#c5c598]/70 bg-white p-4 text-xs sm:grid-cols-3 sm:p-5 sm:text-sm">
+              <div class="flex items-start gap-2.5">
+                <Package className="mt-0.5 h-4 w-4 shrink-0 text-[#717444]" />
+                <div class="min-w-0">
+                  <span class="block text-[11px] text-[#755a49]">Material</span>
+                  <span class="block break-words font-semibold text-[#4c392d]">
+                    {product.material}
+                  </span>
+                </div>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <Layers className="mt-0.5 h-4 w-4 shrink-0 text-[#717444]" />
+                <div class="min-w-0">
+                  <span class="block text-[11px] text-[#755a49]">Opsi Branding</span>
+                  <span class="block break-words font-semibold text-[#4c392d]">
+                    {product.brandingOptions.join(", ")}
+                  </span>
+                </div>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#717444]" />
+                <div class="min-w-0">
+                  <span class="block text-[11px] text-[#755a49]">Estimasi Produksi</span>
+                  <span class="block break-words font-semibold text-[#4c392d]">
+                    {product.productionLeadTime}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="min-w-0 lg:col-span-5">
+            <div class="overflow-hidden rounded-2xl border border-[#c5c598]/70 bg-white p-2 shadow-sm">
+              <div class="aspect-[16/10] overflow-hidden rounded-xl bg-[#f5eecd]">
+                <img
+                  src={product.coverImage}
+                  alt={product.name}
+                  class="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Content + Sticky Price Calculator -->
+    <div class="mx-auto max-w-7xl px-5 py-9 sm:px-6 sm:py-12 lg:px-8">
+      <div class="grid gap-8 lg:grid-cols-12 lg:gap-10">
+        <!-- Left Column: Specs & Gallery -->
+        <div class="min-w-0 space-y-7 lg:col-span-7">
+          <section class="rounded-2xl border border-[#c5c598]/70 bg-white p-5 shadow-sm sm:p-8">
+            <h2 class="text-xl font-extrabold text-[#4c392d]">Deskripsi &amp; Keunggulan Produk</h2>
+            <p class="mt-3 text-sm leading-relaxed text-[#654d3e] sm:text-base">
+              {product.description}
+            </p>
+
+            <h3 class="mt-6 text-xs font-bold uppercase tracking-wide text-[#755a49] sm:text-sm">
+              Nilai Tambah untuk Perusahaan &amp; Acara
+            </h3>
+            <ul class="mt-3 space-y-3">
+              {product.highlights.map((item) => (
+                <li class="flex items-start gap-2.5 text-sm leading-relaxed text-[#654d3e]">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#717444]" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-6 flex flex-wrap gap-2">
+              {product.useCases.map((uc) => (
+                <a
+                  href={`/produk?acara=${encodeURIComponent(uc)}`}
+                  class="rounded-full border border-[#c5c598]/70 bg-[#fcfaf2] px-3 py-1 text-xs font-semibold text-[#654d3e] hover:border-[#8d9059] hover:text-[#4c392d]"
+                >
+                  Cocok untuk: {uc}
+                </a>
+              ))}
+            </div>
+          </section>
+
+          <!-- Spesifikasi Teknis Standar PRD -->
+          <section class="rounded-2xl border border-[#c5c598]/70 bg-white p-5 shadow-sm sm:p-8">
+            <h2 class="text-xl font-extrabold text-[#4c392d]">
+              Spesifikasi Teknis &amp; Panduan Cetak
+            </h2>
+            <div class="mt-5 grid gap-4 sm:grid-cols-2">
+              <div class="rounded-2xl border border-[#c5c598]/50 bg-[#fcfaf2] p-4">
+                <div class="flex items-center gap-2 text-xs font-bold uppercase text-[#755a49]">
+                  <Ruler className="h-4 w-4 text-[#717444]" />
+                  Dimensi &amp; Ukuran
+                </div>
+                <p class="mt-1.5 text-sm font-semibold text-[#4c392d]">{product.dimensions}</p>
+              </div>
+              <div class="rounded-2xl border border-[#c5c598]/50 bg-[#fcfaf2] p-4">
+                <div class="flex items-center gap-2 text-xs font-bold uppercase text-[#755a49]">
+                  <Scale className="h-4 w-4 text-[#717444]" />
+                  Berat Satuan
+                </div>
+                <p class="mt-1.5 text-sm font-semibold text-[#4c392d]">{product.weight}</p>
+              </div>
+              <div class="rounded-2xl border border-[#c5c598]/50 bg-[#fcfaf2] p-4 sm:col-span-2">
+                <div class="flex items-center gap-2 text-xs font-bold uppercase text-[#755a49]">
+                  <FileCode2 className="h-4 w-4 text-[#717444]" />
+                  Panduan Area &amp; File Cetak
+                </div>
+                <p class="mt-1.5 text-sm font-semibold text-[#4c392d]">
+                  {product.printAreaGuide}
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Galeri Detail Produk & Hasil Branding -->
+          <section class="rounded-2xl border border-[#c5c598]/70 bg-white p-5 shadow-sm sm:p-8">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#717444]">
+              <Camera className="h-4 w-4" />
+              Galeri Detail &amp; Hasil Branding
+            </div>
+            <h2 class="mt-1 text-xl font-extrabold text-[#4c392d]">
+              Tampilan Produk, Finishing Cetak &amp; Kemasan
+            </h2>
+            <div class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-3">
+              {product.galleryImages.map((img) => (
+                <figure class="overflow-hidden rounded-xl border border-[#c5c598]/70 bg-[#fcfaf2]">
+                  <div class="aspect-[4/3] overflow-hidden bg-[#f5eecd]">
+                    <img
+                      src={img.src}
+                      alt={img.caption}
+                      loading="lazy"
+                      class="h-full w-full object-cover"
+                    />
+                  </div>
+                  <figcaption class="p-3 text-xs leading-relaxed text-[#654d3e]">
+                    {img.caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Sticky Tiered Price Calculator & RFQ Dispatch -->
+        <div class="min-w-0 lg:col-span-5">
+          <div class="lg:sticky lg:top-[122px]">
+            <ProductPriceCalculator client:load product={product} />
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Products -->
+      <section class="mt-14 border-t border-[#c5c598]/60 pt-10">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-extrabold text-[#4c392d] sm:text-2xl">
+            Produk Souvenir &amp; Merchandise Lainnya
+          </h2>
+          <a href="/produk" class="text-sm font-bold text-[#654d3e] hover:text-[#8d9059]">
+            Lihat Semua
+          </a>
+        </div>
+        <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
+          {relatedProducts.map((p) => (
+            <ProductCard product={p} />
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <!-- Sticky Mobile CTA -->
+    <div class="no-print fixed inset-x-0 bottom-0 z-40 border-t border-[#c5c598] bg-[#fcfaf2]/95 px-5 py-3.5 shadow-2xl backdrop-blur-md lg:hidden">
+      <div class="mx-auto flex max-w-xl items-center justify-between gap-4">
+        <div>
+          <span class="block text-[11px] font-medium text-[#755a49]">
+            Grosir mulai dari (MOQ {product.moq})
+          </span>
+          <span class="text-base font-extrabold tabular-nums text-[#4c392d]">
+            {formatRupiah(lowestPrice)}/pcs
+          </span>
+        </div>
+        <a
+          href="#kalkulator-rfq"
+          class="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#654d3e] px-5 py-2.5 text-sm font-bold text-[#f5eecd] shadow-sm hover:bg-[#8d9059] hover:text-white"
+        >
+          Hitung &amp; RFQ
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

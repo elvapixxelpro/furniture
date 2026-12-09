@@ -1,0 +1,53 @@
+---
+import { ChevronRight, Home } from "lucide-react";
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+  className?: string;
+}
+
+const { items, className = "" } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class={`min-w-0 ${className}`}>
+  <ol class="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#755a49]">
+    <li class="inline-flex items-center">
+      <a
+        href="/"
+        class="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[#654d3e] transition hover:bg-white/80 hover:text-[#4c392d]"
+      >
+        <Home className="h-3.5 w-3.5 shrink-0 text-[#717444]" />
+        <span>Beranda</span>
+      </a>
+    </li>
+
+    {items.map((item, idx) => {
+      const isLast = idx === items.length - 1;
+      return (
+        <li class="inline-flex min-w-0 items-center gap-1.5">
+          <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#8d9059]" />
+          {item.href && !isLast ? (
+            <a
+              href={item.href}
+              class="truncate rounded-md px-1.5 py-0.5 text-[#654d3e] transition hover:bg-white/80 hover:text-[#4c392d]"
+            >
+              {item.label}
+            </a>
+          ) : (
+            <span
+              aria-current="page"
+              class="max-w-[260px] truncate font-bold text-[#4c392d] sm:max-w-[420px]"
+            >
+              {item.label}
+            </span>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+</nav>

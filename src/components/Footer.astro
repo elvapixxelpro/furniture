@@ -1,0 +1,96 @@
+---
+import { Gift, Mail, MapPin, MessageCircle, ShieldCheck } from "lucide-react";
+---
+
+<footer class="no-print relative overflow-hidden border-t border-[#c5c598]/60 bg-[#654d3e] text-[#f5eecd]">
+  <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#8d9059]/20 blur-3xl"></div>
+  <div class="mx-auto max-w-7xl px-5 py-12 sm:px-6 lg:px-8 lg:py-16">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+      <!-- Brand Summary -->
+      <div class="lg:col-span-4">
+        <a href="/" class="flex items-center gap-2.5">
+          <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#8d9059] text-[#f5eecd]">
+            <Gift className="h-5 w-5 text-[#f5eecd]" />
+          </div>
+          <span class="text-lg font-extrabold text-white">
+            Nusa<span class="text-[#c5c598]">Kado</span>
+          </span>
+        </a>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-[#f5eecd]/85">
+          Vendor souvenir kantor, merchandise promosi, dan corporate gift box custom untuk
+          kebutuhan HR Onboarding, Seminar Kit, hingga bingkisan klien VIP di seluruh Indonesia.
+        </p>
+        <div class="mt-4 inline-flex items-center gap-2 rounded-full border border-[#c5c598]/35 bg-white/5 px-3.5 py-1.5 text-xs text-[#f5eecd]">
+          <ShieldCheck className="h-3.5 w-3.5 text-[#c5c598]" />
+          Melayani Quotation Resmi &amp; Faktur Pajak PPN
+        </div>
+      </div>
+
+      <!-- Navigasi -->
+      <div class="lg:col-span-2">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-[#f5eecd]">
+          Navigasi
+        </h3>
+        <ul class="mt-4 space-y-3 text-sm text-[#f5eecd]/80">
+          <li><a href="/produk" class="transition hover:text-white">Katalog Produk</a></li>
+          <li><a href="/paket-gift-set" class="transition hover:text-white">Paket Gift Set</a></li>
+          <li><a href="/portofolio" class="transition hover:text-white">Portofolio &amp; Klien</a></li>
+          <li><a href="/cara-pesan" class="transition hover:text-white">Cara Pesan &amp; FAQ</a></li>
+          <li><a href="/artikel" class="transition hover:text-white">Blog &amp; Inspirasi</a></li>
+        </ul>
+      </div>
+
+      <!-- Kategori Utama -->
+      <div class="lg:col-span-3">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-[#f5eecd]">
+          Kategori Produk
+        </h3>
+        <ul class="mt-4 space-y-3 text-sm text-[#f5eecd]/80">
+          <li><a href="/produk?kategori=Drinkware" class="transition hover:text-white">Drinkware (Tumbler &amp; Mug)</a></li>
+          <li><a href="/produk?kategori=Stationery%20%26%20Office" class="transition hover:text-white">Stationery &amp; Office</a></li>
+          <li><a href="/produk?kategori=Tech%20%26%20Gadget" class="transition hover:text-white">Tech &amp; Gadget Custom</a></li>
+          <li><a href="/produk?kategori=Bags%20%26%20Apparel" class="transition hover:text-white">Bags &amp; Apparel</a></li>
+          <li><a href="/produk?kategori=Eco-Friendly" class="transition hover:text-white">Eco-Friendly Merchandise</a></li>
+        </ul>
+      </div>
+
+      <!-- Kontak Resmi -->
+      <div class="lg:col-span-3">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-[#f5eecd]">
+          Hubungi Tim Sales B2B
+        </h3>
+        <ul class="mt-4 space-y-3.5 text-sm text-[#f5eecd]/80">
+          <li class="flex items-start gap-2.5">
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#c5c598]" />
+            <span>Jl. Kemang Timur Raya No. 28, Jakarta Selatan</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <Mail className="h-4 w-4 shrink-0 text-[#c5c598]" />
+            <a href="mailto:sales@nusakado.id" class="transition hover:text-white">
+              sales@nusakado.id
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://wa.me/6288989643555"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-1 inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#8d9059] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#717444]"
+            >
+              <MessageCircle className="h-4 w-4" />
+              Chat Sales via WhatsApp
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-6 text-xs text-[#f5eecd]/70 sm:flex-row">
+      <p>&copy; {new Date().getFullYear()} NusaKado. Vendor Souvenir &amp; Corporate Gift Custom.</p>
+      <div class="flex items-center gap-5">
+        <a href="/sitemap.xml" class="transition hover:text-white">Sitemap XML</a>
+        <a href="/rfq-cart" class="transition hover:text-white">Keranjang Penawaran (RFQ)</a>
+      </div>
+    </div>
+  </div>
+</footer>

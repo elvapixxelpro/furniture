@@ -1,0 +1,128 @@
+---
+import {
+  ArrowRight,
+  FileCheck2,
+  HelpCircle,
+  MessageCircle,
+  PackageCheck,
+  ShieldCheck,
+  Truck,
+} from "lucide-react";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import FaqAccordion from "@/components/FaqAccordion.astro";
+import { FAQS, ORDER_STEPS } from "@/lib/data";
+import { buildWhatsAppUrl } from "@/lib/seo";
+---
+
+<BaseLayout
+  title="Cara Pesan B2B, Ketentuan MOQ & FAQ"
+  description="Panduan alur pemesanan souvenir custom, syarat Minimum Order Quantity (MOQ), digital mockup, kebijakan sampel, pengiriman, dan faktur pajak PPN."
+>
+  <section class="editorial-hero-bg border-b border-[#c5c598]/70 py-8 sm:py-10">
+    <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+      <Breadcrumb items={[{ label: "Cara Pesan & FAQ" }]} className="mb-3" />
+      <span class="text-xs font-bold uppercase tracking-wider text-[#717444]">
+        Panduan Pengadaan B2B
+      </span>
+      <h1 class="mt-1 text-2xl font-extrabold tracking-tight text-[#4c392d] sm:text-3xl lg:text-4xl">
+        Cara Pesan, Ketentuan Produksi &amp; FAQ
+      </h1>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#654d3e]">
+        Pelajari tahapan pengajuan penawaran (RFQ), persetujuan digital mockup, produksi
+        massal, hingga penerbitan invoice &amp; faktur pajak resmi perusahaan.
+      </p>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-7xl px-5 py-10 sm:px-6 lg:px-8 lg:py-12">
+    <!-- 4-Step Workflow -->
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+      {ORDER_STEPS.map((st) => (
+        <div class="rounded-2xl border border-[#c5c598]/70 bg-white p-6 shadow-sm">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#654d3e] font-mono text-sm font-extrabold text-[#f5eecd]">
+            {st.step}
+          </span>
+          <h2 class="mt-4 text-base font-extrabold text-[#4c392d]">{st.title}</h2>
+          <p class="mt-2 text-xs leading-relaxed text-[#755a49]">{st.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- 3 Key Policies -->
+    <section class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
+      <div class="rounded-2xl border border-[#c5c598]/70 bg-white p-6 shadow-sm">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#f5eecd] text-[#654d3e]">
+          <PackageCheck className="h-5 w-5" />
+        </div>
+        <h3 class="mt-4 text-lg font-bold text-[#4c392d]">Kebijakan MOQ &amp; Sampel</h3>
+        <p class="mt-2 text-sm leading-relaxed text-[#654d3e]">
+          MOQ mulai dari 25–100 pcs per SKU. Setiap pengajuan penawaran mendapatkan
+          digital mockup gratis, dan tersedia opsi sampel fisik berlogo sebelum produksi massal.
+        </p>
+      </div>
+      <div class="rounded-2xl border border-[#c5c598]/70 bg-white p-6 shadow-sm">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#c5c598]/45 text-[#575933]">
+          <FileCheck2 className="h-5 w-5" />
+        </div>
+        <h3 class="mt-4 text-lg font-bold text-[#4c392d]">Perpajakan (PPN) &amp; Legalitas</h3>
+        <p class="mt-2 text-sm leading-relaxed text-[#654d3e]">
+          Melayani penerbitan surat penawaran resmi (Quotation), Purchase Order (PO),
+          Invoice ber-PPN, serta kelengkapan Faktur Pajak untuk instansi maupun swasta.
+        </p>
+      </div>
+      <div class="rounded-2xl border border-[#c5c598]/70 bg-white p-6 shadow-sm">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#f5eecd] text-[#717444]">
+          <Truck className="h-5 w-5" />
+        </div>
+        <h3 class="mt-4 text-lg font-bold text-[#4c392d]">Pengiriman &amp; Garansi QC</h3>
+        <p class="mt-2 text-sm leading-relaxed text-[#654d3e]">
+          Setiap produk melewati Quality Control sebelum dikemas kardus berlapis. Melayani
+          pengiriman ke seluruh Indonesia maupun multi-drop ke alamat karyawan.
+        </p>
+      </div>
+    </section>
+
+    <!-- FAQ Grid -->
+    <section class="mt-12 rounded-3xl border border-[#c5c598]/70 bg-white p-6 shadow-sm sm:p-8">
+      <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#717444]">
+        <HelpCircle className="h-4 w-4" />
+        Pertanyaan Umum
+      </div>
+      <h2 class="mt-1 text-2xl font-extrabold text-[#4c392d]">
+        Hal yang Sering Ditanyakan Tim Procurement &amp; EO
+      </h2>
+
+      <div class="mt-6">
+        <FaqAccordion items={FAQS} cardBg="bg-[#fcfaf2]" />
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#f5eecd] p-5">
+        <div class="flex items-center gap-3">
+          <ShieldCheck className="h-6 w-6 shrink-0 text-[#717444]" />
+          <p class="text-sm font-semibold text-[#4c392d]">
+            Butuh konsultasi deadline mepet atau penyesuaian anggaran?
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a
+            href="/rfq-cart"
+            class="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#654d3e] px-5 py-2.5 text-xs font-bold text-[#f5eecd] hover:bg-[#4c392d]"
+          >
+            Buka Daftar RFQ
+            <ArrowRight className="h-3.5 w-3.5" />
+          </a>
+          <a
+            href={buildWhatsAppUrl("Halo Tim Sales NusaKado, saya ingin bertanya mengenai cara pesan & penawaran B2B.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[#c5c598] bg-white px-5 py-2.5 text-xs font-bold text-[#4c392d] hover:bg-[#fcfaf2]"
+          >
+            <MessageCircle className="h-3.5 w-3.5 text-[#717444]" />
+            WhatsApp Sales
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
