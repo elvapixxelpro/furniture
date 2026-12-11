@@ -123,10 +123,7 @@ export function ArticleCatalogClient({ articles }: ArticleCatalogClientProps) {
               </a>
               <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="rounded-md bg-[#f5eecd] px-2.5 py-1 font-bold text-[#654d3e]">
-                      {art.category}
-                    </span>
+                  <div className="flex items-center gap-2 text-xs">
                     <span className="inline-flex items-center gap-1 text-[#755a49]">
                       <Clock className="h-3.5 w-3.5" />
                       {art.readTime}
