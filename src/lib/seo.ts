@@ -1,4 +1,4 @@
-import type { Product } from "@/types/merch";
+import type { Article, Product } from "@/types/merch";
 import { getLowestUnitPrice, getStartingUnitPrice } from "./format";
 
 export const SITE_URL = import.meta.env.PUBLIC_SITE_URL || "https://nusakado.id";
@@ -32,6 +32,82 @@ export function buildProductJsonLd(product: Product) {
       availability: "https://schema.org/InStock",
     },
   };
+}
+
+export function buildArticleJsonLd(article: Article) {
+  const url = `${SITE_URL}/artikel/${article.slug}`;
+  const schemas: Record<string, unknown>[] = [];
+
+  if (article.schemaTypes.includes("Article")) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: article.title,
+      description: article.metaDescription,
+      image: [`${SITE_URL}${article.coverImage}`],
+      dateModified: article.lastUpdated,
+      datePublished: article.lastUpdated,
+      author: {
+        "@type": "Organization",
+        name: article.author,
+      },
+      publisher: {
+        "@type": "Organization",
+        name: SITE_NAME,
+      },
+      mainEntityOfPage: url,
+    });
+  }
+
+  if (article.schemaTypes.includes("HowTo")) {
+    const howToSection = article.sections.find((s) => s.ordered?.length);
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      name: article.title,
+      description: article.metaDescription,
+      image: `${SITE_URL}${article.coverImage}`,
+      step: (howToSection?.ordered ?? []).map((st, idx) => ({
+        "@type": "HowToStep",
+        position: idx + 1,
+        name: st.label ?? `Langkah ${idx + 1}`,
+        text: st.text,
+      })),
+    });
+  }
+
+  if (article.schemaTypes.includes("ItemList")) {
+    const listItems = article.sections.flatMap((s) => s.ordered ?? []);
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: article.title,
+      description: article.metaDescription,
+      itemListElement: listItems.map((it, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: it.label ?? it.text,
+        description: it.text,
+      })),
+    });
+  }
+
+  if (article.schemaTypes.includes("FAQPage") && article.faqs.length > 0) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: article.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: f.answer,
+        },
+      })),
+    });
+  }
+
+  return schemas;
 }
 
 export function buildWhatsAppUrl(message: string): string {

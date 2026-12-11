@@ -83,17 +83,41 @@ export interface PortfolioWork {
   summary: string;
 }
 
+export interface ArticleSection {
+  heading: string;
+  body?: string;
+  bullets?: { label?: string; text: string }[];
+  ordered?: { label?: string; text: string }[];
+  secondaryParagraph?: string;
+}
+
+export interface ArticleFaq {
+  question: string;
+  answer: string;
+}
+
 export interface Article {
   id: string;
   slug: string;
   title: string;
+  metaTitle: string;
+  metaDescription: string;
+  focusKeyphrase: string;
+  badgeLabel: string;
   category: "Panduan B2B" | "Teknik Cetak" | "Inspirasi Event";
   readTime: string;
   author: string;
+  reviewedBy: string;
+  lastUpdated: string;
+  schemaTypes: ("Article" | "HowTo" | "ItemList" | "FAQPage")[];
   coverImage: string;
+  coverAlt: string;
+  secondaryImage?: { src: string; alt: string };
   excerpt: string;
-  sections: { heading: string; body: string }[];
+  sections: ArticleSection[];
   highlights: string[];
+  faqs: ArticleFaq[];
+  conclusion: string;
   relatedProductSlug?: string;
 }
 

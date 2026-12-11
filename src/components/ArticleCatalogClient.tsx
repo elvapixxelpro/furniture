@@ -46,7 +46,7 @@ export function ArticleCatalogClient({ articles }: ArticleCatalogClientProps) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Cari artikel panduan B2B, grafir laser, seminar kit, atau onboarding..."
+            placeholder="Cari panduan souvenir custom Malang, cara pesan, tumbler, atau gift custom..."
             aria-label="Cari artikel blog"
             className="min-w-0 w-full py-2 text-sm text-[#4c392d] placeholder:text-[#755a49]/70 focus:outline-none"
           />
@@ -115,12 +115,15 @@ export function ArticleCatalogClient({ articles }: ArticleCatalogClientProps) {
               >
                 <img
                   src={leadArticle.coverImage}
-                  alt={leadArticle.title}
+                  alt={leadArticle.coverAlt}
                   className="h-full w-full object-cover"
                 />
               </a>
               <div className="flex flex-col justify-center p-5 sm:p-8 lg:col-span-6 lg:p-10">
-                <div className="flex flex-wrap items-center gap-3 text-xs text-[#755a49]">
+                <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#755a49]">
+                  <span className="rounded-md bg-[#8d9059] px-3 py-1 font-bold text-white">
+                    {leadArticle.badgeLabel}
+                  </span>
                   <span className="rounded-md bg-[#f5eecd] px-3 py-1 font-bold text-[#654d3e]">
                     {leadArticle.category}
                   </span>
@@ -154,7 +157,11 @@ export function ArticleCatalogClient({ articles }: ArticleCatalogClientProps) {
           )}
 
           {gridArticles.length > 0 && (
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
+            <div
+              className={`grid grid-cols-1 gap-6 lg:gap-8 ${
+                gridArticles.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
+              }`}
+            >
               {gridArticles.map((art) => (
                 <article
                   key={art.id}
@@ -166,7 +173,7 @@ export function ArticleCatalogClient({ articles }: ArticleCatalogClientProps) {
                   >
                     <img
                       src={art.coverImage}
-                      alt={art.title}
+                      alt={art.coverAlt}
                       loading="lazy"
                       className="h-full w-full object-cover"
                     />
@@ -175,7 +182,7 @@ export function ArticleCatalogClient({ articles }: ArticleCatalogClientProps) {
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="rounded-md bg-[#f5eecd] px-2.5 py-1 font-bold text-[#654d3e]">
-                          {art.category}
+                          {art.badgeLabel}
                         </span>
                         <span className="inline-flex items-center gap-1 text-[#755a49]">
                           <Clock className="h-3.5 w-3.5" />

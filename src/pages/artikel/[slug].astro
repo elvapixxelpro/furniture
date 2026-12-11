@@ -1,8 +1,18 @@
 ---
-import { ArrowRight, CheckCircle2, Clock } from "lucide-react";
+import {
+  ArrowRight,
+  Calendar,
+  CheckCircle2,
+  Clock,
+  HelpCircle,
+  ShieldCheck,
+  UserCheck,
+} from "lucide-react";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
+import FaqAccordion from "@/components/FaqAccordion.astro";
 import { ARTICLES, getProductBySlug } from "@/lib/data";
+import { buildArticleJsonLd, SITE_URL } from "@/lib/seo";
 
 export function getStaticPaths() {
   return ARTICLES.map((article) => ({
@@ -15,14 +25,27 @@ const { article } = Astro.props;
 const relatedProduct = article.relatedProductSlug
   ? getProductBySlug(article.relatedProductSlug)
   : undefined;
+const otherArticles = ARTICLES.filter((a) => a.slug !== article.slug);
+const schemas = buildArticleJsonLd(article);
 ---
 
-<BaseLayout title={article.title} description={article.excerpt} ogType="article">
+<BaseLayout
+  title={article.metaTitle}
+  description={article.metaDescription}
+  canonical={`${SITE_URL}/artikel/${article.slug}`}
+  ogType="article"
+>
+  <Fragment slot="head">
+    {schemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </Fragment>
+
   <div class="mx-auto max-w-4xl px-5 py-10 sm:px-6 lg:px-8">
     <Breadcrumb
       items={[
         { label: "Artikel & Panduan", href: "/artikel" },
-        { label: article.category },
+        { label: article.badgeLabel },
         { label: article.title },
       ]}
     />
@@ -31,21 +54,28 @@ const relatedProduct = article.relatedProductSlug
       <div class="aspect-[16/9] overflow-hidden bg-[#f5eecd] lg:max-h-[440px]">
         <img
           src={article.coverImage}
-          alt={article.title}
+          alt={article.coverAlt}
           class="h-full w-full object-cover"
         />
       </div>
 
       <div class="p-5 sm:p-10">
-        <div class="flex flex-wrap items-center gap-3 text-xs text-[#755a49]">
+        <!-- Article Metadata Badges -->
+        <div class="flex flex-wrap items-center gap-2.5 text-xs text-[#755a49]">
+          <span class="rounded-md bg-[#8d9059] px-3 py-1 font-bold text-white">
+            {article.badgeLabel}
+          </span>
           <span class="rounded-md bg-[#f5eecd] px-3 py-1 font-bold text-[#654d3e]">
             {article.category}
           </span>
           <span class="inline-flex items-center gap-1">
-            <Clock className="h-3.5 w-3.5" />
+            <Clock className="h-3.5 w-3.5 text-[#717444]" />
             {article.readTime}
           </span>
-          <span>• {article.author}</span>
+          <span class="inline-flex items-center gap-1">
+            <Calendar className="h-3.5 w-3.5 text-[#717444]" />
+            Diperbarui {article.lastUpdated}
+          </span>
         </div>
 
         <h1 class="mt-4 text-2xl font-extrabold leading-tight text-[#4c392d] sm:text-4xl">
@@ -55,13 +85,26 @@ const relatedProduct = article.relatedProductSlug
           {article.excerpt}
         </p>
 
-        <div class="mt-6 rounded-2xl border border-[#c5c598]/70 bg-[#fcfaf2] p-5">
+        <!-- Author & Reviewer Strip -->
+        <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-[#c5c598]/40 py-3 text-xs text-[#755a49]">
+          <span class="inline-flex items-center gap-1.5">
+            <UserCheck className="h-3.5 w-3.5 text-[#717444]" />
+            Penulis: <strong class="text-[#4c392d]">{article.author}</strong>
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <ShieldCheck className="h-3.5 w-3.5 text-[#717444]" />
+            Ditinjau oleh: <strong class="text-[#4c392d]">{article.reviewedBy}</strong>
+          </span>
+        </div>
+
+        <!-- Ringkasan Inti -->
+        <div class="mt-6 rounded-2xl border border-[#c5c598]/70 bg-[#fcfaf2] p-5 sm:p-6">
           <h2 class="text-sm font-bold uppercase tracking-wide text-[#4c392d]">
-            Poin Ringkas Artikel
+            Ringkasan Inti
           </h2>
-          <ul class="mt-3 space-y-2.5 text-sm text-[#654d3e]">
+          <ul class="mt-3 space-y-2.5 text-sm leading-relaxed text-[#654d3e]">
             {article.highlights.map((item) => (
-              <li class="flex items-start gap-2">
+              <li class="flex items-start gap-2.5">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#717444]" />
                 <span>{item}</span>
               </li>
@@ -69,19 +112,106 @@ const relatedProduct = article.relatedProductSlug
           </ul>
         </div>
 
-        <div class="mt-8 space-y-6">
-          {article.sections.map((sec) => (
-            <section>
-              <h2 class="text-lg font-bold text-[#4c392d] sm:text-xl">{sec.heading}</h2>
-              <p class="mt-2 text-sm leading-relaxed text-[#654d3e] sm:text-base">
-                {sec.body}
-              </p>
+        <!-- Main Article Sections -->
+        <div class="mt-8 space-y-8">
+          {article.sections.map((sec, idx) => (
+            <section class="space-y-3">
+              <h2 class="text-lg font-extrabold text-[#4c392d] sm:text-2xl">
+                {sec.heading}
+              </h2>
+              {sec.body && (
+                <p class="text-sm leading-relaxed text-[#654d3e] sm:text-base">
+                  {sec.body}
+                </p>
+              )}
+              {sec.secondaryParagraph && (
+                <p class="text-sm leading-relaxed text-[#654d3e] sm:text-base">
+                  {sec.secondaryParagraph}
+                </p>
+              )}
+
+              {sec.bullets && (
+                <ul class="space-y-2.5 pt-1 text-sm leading-relaxed text-[#654d3e] sm:text-base">
+                  {sec.bullets.map((b) => (
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8d9059]"></span>
+                      <span>
+                        {b.label && (
+                          <strong class="text-[#4c392d]">{b.label}: </strong>
+                        )}
+                        {b.text}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {sec.ordered && (
+                <ol class="space-y-3 pt-1 text-sm leading-relaxed text-[#654d3e] sm:text-base">
+                  {sec.ordered.map((o, stepIdx) => (
+                    <li class="flex items-start gap-3 rounded-xl border border-[#c5c598]/40 bg-[#fcfaf2] p-3.5">
+                      <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#654d3e] font-mono text-xs font-bold text-[#f5eecd]">
+                        {stepIdx + 1}
+                      </span>
+                      <span>
+                        {o.label && (
+                          <strong class="text-[#4c392d]">{o.label}: </strong>
+                        )}
+                        {o.text}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              )}
+
+              {idx === 1 && article.secondaryImage && (
+                <figure class="my-6 overflow-hidden rounded-2xl border border-[#c5c598]/70 bg-[#fcfaf2]">
+                  <div class="aspect-[16/9] overflow-hidden bg-[#f5eecd]">
+                    <img
+                      src={article.secondaryImage.src}
+                      alt={article.secondaryImage.alt}
+                      loading="lazy"
+                      class="h-full w-full object-cover"
+                    />
+                  </div>
+                  <figcaption class="px-4 py-3 text-xs text-[#755a49]">
+                    {article.secondaryImage.alt}
+                  </figcaption>
+                </figure>
+              )}
             </section>
           ))}
         </div>
 
+        <!-- FAQ Section -->
+        {article.faqs.length > 0 && (
+          <section class="mt-10 border-t border-[#c5c598]/50 pt-8">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#717444]">
+              <HelpCircle className="h-4 w-4" />
+              FAQ Artikel
+            </div>
+            <h2 class="mt-1 text-xl font-extrabold text-[#4c392d] sm:text-2xl">
+              Pertanyaan yang Sering Diajukan (FAQ)
+            </h2>
+            <div class="mt-5">
+              <FaqAccordion items={article.faqs} cardBg="bg-[#fcfaf2]" columns={1} />
+            </div>
+          </section>
+        )}
+
+        <!-- Kesimpulan Praktis -->
+        <section class="mt-8 rounded-2xl border border-[#c5c598] bg-[#f5eecd]/70 p-5 sm:p-6">
+          <h2 class="text-base font-extrabold text-[#4c392d] sm:text-lg">
+            Kesimpulan Praktis
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-[#654d3e] sm:text-base">
+            {article.conclusion}
+          </p>
+        </section>
+
+        <!-- Related Product CTA -->
         {relatedProduct && (
-          <div class="mt-10 flex flex-col gap-5 rounded-2xl bg-[#654d3e] p-6 text-[#f5eecd] sm:flex-row sm:items-center">
+          <div class="mt-8 flex flex-col gap-5 rounded-2xl bg-[#654d3e] p-6 text-[#f5eecd] sm:flex-row sm:items-center">
             <img
               src={relatedProduct.coverImage}
               alt={relatedProduct.name}
@@ -103,6 +233,34 @@ const relatedProduct = article.relatedProductSlug
             </div>
           </div>
         )}
+
+        <!-- Baca Juga Artikel Lainnya (Pilar <-> Cluster Linking) -->
+        <section class="mt-10 border-t border-[#c5c598]/50 pt-8">
+          <h2 class="text-lg font-extrabold text-[#4c392d]">
+            Baca Juga Panduan Souvenir Custom Lainnya
+          </h2>
+          <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {otherArticles.map((other) => (
+              <a
+                href={`/artikel/${other.slug}`}
+                class="group flex flex-col justify-between rounded-2xl border border-[#c5c598]/70 bg-[#fcfaf2] p-4 transition hover:border-[#8d9059] hover:bg-white"
+              >
+                <div>
+                  <span class="inline-block rounded bg-[#f5eecd] px-2 py-0.5 text-[11px] font-bold text-[#654d3e]">
+                    {other.badgeLabel}
+                  </span>
+                  <h3 class="mt-2 text-sm font-bold leading-snug text-[#4c392d] group-hover:text-[#717444]">
+                    {other.title}
+                  </h3>
+                </div>
+                <span class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#717444]">
+                  Baca Panduan
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
       </div>
     </article>
   </div>
