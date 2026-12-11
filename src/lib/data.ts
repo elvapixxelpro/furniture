@@ -692,7 +692,6 @@ export const ARTICLES: Article[] = [
     metaDescription:
       "Temukan panduan memilih dan memesan souvenir custom Malang berkualitas. Dapatkan rekomendasi hadiah fungsional, estimasi produksi, serta tips agar awet.",
     focusKeyphrase: "souvenir custom malang",
-    badgeLabel: "Artikel Pilar",
     category: "Panduan B2B",
     readTime: "7 menit baca",
     author: "Tim Redaksi Konten",
@@ -888,7 +887,6 @@ export const ARTICLES: Article[] = [
     metaDescription:
       "Pelajari panduan langkah demi langkah pesan souvenir custom Malang agar hasil presisi, sesuai anggaran, dan selesai tepat waktu sebelum acara dimulai.",
     focusKeyphrase: "pesan souvenir custom malang",
-    badgeLabel: "Cluster 1 • Panduan Pesan",
     category: "Teknik Cetak",
     readTime: "5 menit baca",
     author: "Tim Redaksi Konten",
@@ -1030,7 +1028,6 @@ export const ARTICLES: Article[] = [
     metaDescription:
       "Simak 10 rekomendasi souvenir custom Malang dan gift custom Malang yang fungsional, lengkap dengan tips memilih teknik cetak serta cara merawatnya agar awet.",
     focusKeyphrase: "rekomendasi souvenir custom malang",
-    badgeLabel: "Cluster 2 • Rekomendasi",
     category: "Inspirasi Event",
     readTime: "6 menit baca",
     author: "Tim Redaksi Konten",

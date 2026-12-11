@@ -103,7 +103,6 @@ export interface Article {
   metaTitle: string;
   metaDescription: string;
   focusKeyphrase: string;
-  badgeLabel: string;
   category: "Panduan B2B" | "Teknik Cetak" | "Inspirasi Event";
   readTime: string;
   author: string;

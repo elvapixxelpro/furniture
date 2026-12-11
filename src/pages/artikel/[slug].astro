@@ -45,7 +45,7 @@ const schemas = buildArticleJsonLd(article);
     <Breadcrumb
       items={[
         { label: "Artikel & Panduan", href: "/artikel" },
-        { label: article.badgeLabel },
+        { label: article.category },
         { label: article.title },
       ]}
     />
@@ -62,9 +62,6 @@ const schemas = buildArticleJsonLd(article);
       <div class="p-5 sm:p-10">
         <!-- Article Metadata Badges -->
         <div class="flex flex-wrap items-center gap-2.5 text-xs text-[#755a49]">
-          <span class="rounded-md bg-[#8d9059] px-3 py-1 font-bold text-white">
-            {article.badgeLabel}
-          </span>
           <span class="rounded-md bg-[#f5eecd] px-3 py-1 font-bold text-[#654d3e]">
             {article.category}
           </span>
@@ -247,7 +244,7 @@ const schemas = buildArticleJsonLd(article);
               >
                 <div>
                   <span class="inline-block rounded bg-[#f5eecd] px-2 py-0.5 text-[11px] font-bold text-[#654d3e]">
-                    {other.badgeLabel}
+                    {other.category}
                   </span>
                   <h3 class="mt-2 text-sm font-bold leading-snug text-[#4c392d] group-hover:text-[#717444]">
                     {other.title}

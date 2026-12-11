@@ -125,7 +125,7 @@ export function ArticleCatalogClient({ articles }: ArticleCatalogClientProps) {
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span className="rounded-md bg-[#f5eecd] px-2.5 py-1 font-bold text-[#654d3e]">
-                      {art.badgeLabel}
+                      {art.category}
                     </span>
                     <span className="inline-flex items-center gap-1 text-[#755a49]">
                       <Clock className="h-3.5 w-3.5" />
