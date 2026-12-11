@@ -28,8 +28,6 @@ export function ArticleCatalogClient({ articles }: ArticleCatalogClientProps) {
   }, [articles, query, category]);
 
   const isFiltered = Boolean(query.trim() || category);
-  const leadArticle = !isFiltered ? filtered[0] : undefined;
-  const gridArticles = !isFiltered ? filtered.slice(1) : filtered;
 
   const resetSearch = () => {
     setQuery("");
@@ -106,118 +104,59 @@ export function ArticleCatalogClient({ articles }: ArticleCatalogClientProps) {
           </button>
         </div>
       ) : (
-        <>
-          {leadArticle && (
-            <article className="overflow-hidden rounded-2xl border border-[#c5c598]/70 bg-white shadow-sm lg:grid lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+          {filtered.map((art) => (
+            <article
+              key={art.id}
+              className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[#c5c598]/70 bg-white shadow-sm transition hover:border-[#8d9059] hover:shadow-md"
+            >
               <a
-                href={`/artikel/${leadArticle.slug}`}
-                className="block aspect-[16/10] overflow-hidden bg-[#f5eecd] lg:col-span-6 lg:aspect-auto lg:h-full lg:min-h-[360px]"
+                href={`/artikel/${art.slug}`}
+                className="block aspect-[16/10] overflow-hidden bg-[#f5eecd]"
               >
                 <img
-                  src={leadArticle.coverImage}
-                  alt={leadArticle.coverAlt}
-                  className="h-full w-full object-cover"
+                  src={art.coverImage}
+                  alt={art.coverAlt}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
               </a>
-              <div className="flex flex-col justify-center p-5 sm:p-8 lg:col-span-6 lg:p-10">
-                <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#755a49]">
-                  <span className="rounded-md bg-[#8d9059] px-3 py-1 font-bold text-white">
-                    {leadArticle.badgeLabel}
-                  </span>
-                  <span className="rounded-md bg-[#f5eecd] px-3 py-1 font-bold text-[#654d3e]">
-                    {leadArticle.category}
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Clock className="h-3.5 w-3.5" />
-                    {leadArticle.readTime}
-                  </span>
+              <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="rounded-md bg-[#f5eecd] px-2.5 py-1 font-bold text-[#654d3e]">
+                      {art.badgeLabel}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[#755a49]">
+                      <Clock className="h-3.5 w-3.5" />
+                      {art.readTime}
+                    </span>
+                  </div>
+
+                  <h2 className="mt-3 text-lg font-extrabold leading-snug text-[#4c392d]">
+                    <a href={`/artikel/${art.slug}`} className="hover:text-[#717444]">
+                      {art.title}
+                    </a>
+                  </h2>
+                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#654d3e]">
+                    {art.excerpt}
+                  </p>
                 </div>
-                <h2 className="mt-4 text-xl font-extrabold leading-snug text-[#4c392d] sm:text-2xl lg:text-3xl">
-                  <a href={`/artikel/${leadArticle.slug}`} className="hover:text-[#717444]">
-                    {leadArticle.title}
-                  </a>
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[#654d3e] sm:text-base">
-                  {leadArticle.excerpt}
-                </p>
-                <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#c5c598]/40 pt-4">
-                  <span className="text-xs font-medium text-[#755a49]">
-                    Oleh {leadArticle.author}
-                  </span>
+
+                <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#c5c598]/40 pt-4">
+                  <span className="text-xs font-medium text-[#755a49]">{art.author}</span>
                   <a
-                    href={`/artikel/${leadArticle.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[#717444] hover:text-[#4c392d]"
+                    href={`/artikel/${art.slug}`}
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#717444] hover:text-[#4c392d]"
                   >
-                    Baca Selengkapnya
-                    <ArrowRight className="h-4 w-4" />
+                    Baca Panduan
+                    <ArrowRight className="h-3.5 w-3.5" />
                   </a>
                 </div>
               </div>
             </article>
-          )}
-
-          {gridArticles.length > 0 && (
-            <div
-              className={`grid grid-cols-1 gap-6 lg:gap-8 ${
-                gridArticles.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
-              }`}
-            >
-              {gridArticles.map((art) => (
-                <article
-                  key={art.id}
-                  className="flex flex-col overflow-hidden rounded-2xl border border-[#c5c598]/70 bg-white shadow-sm transition hover:border-[#8d9059] hover:shadow-md"
-                >
-                  <a
-                    href={`/artikel/${art.slug}`}
-                    className="block aspect-[16/10] overflow-hidden bg-[#f5eecd]"
-                  >
-                    <img
-                      src={art.coverImage}
-                      alt={art.coverAlt}
-                      loading="lazy"
-                      className="h-full w-full object-cover"
-                    />
-                  </a>
-                  <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
-                    <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <span className="rounded-md bg-[#f5eecd] px-2.5 py-1 font-bold text-[#654d3e]">
-                          {art.badgeLabel}
-                        </span>
-                        <span className="inline-flex items-center gap-1 text-[#755a49]">
-                          <Clock className="h-3.5 w-3.5" />
-                          {art.readTime}
-                        </span>
-                      </div>
-
-                      <h3 className="mt-3 text-lg font-extrabold leading-snug text-[#4c392d]">
-                        <a href={`/artikel/${art.slug}`} className="hover:text-[#717444]">
-                          {art.title}
-                        </a>
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#654d3e]">
-                        {art.excerpt}
-                      </p>
-                    </div>
-
-                    <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#c5c598]/40 pt-4">
-                      <span className="text-xs font-medium text-[#755a49]">
-                        {art.author}
-                      </span>
-                      <a
-                        href={`/artikel/${art.slug}`}
-                        className="inline-flex items-center gap-1 text-xs font-bold text-[#717444] hover:text-[#4c392d]"
-                      >
-                        Baca
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
-        </>
+          ))}
+        </div>
       )}
     </div>
   );
