@@ -1,10 +1,10 @@
 import type { Article, Product } from "@/types/merch";
 import { getLowestUnitPrice, getStartingUnitPrice } from "./format";
 
-export const SITE_URL = import.meta.env.PUBLIC_SITE_URL || "https://nusakado.id";
+export const SITE_URL = import.meta.env.PUBLIC_SITE_URL || "https://nusakadomalang.vercel.app";
 export const SITE_NAME = "NusaKado";
 export const WHATSAPP_NUMBER = "6288989643555";
-export const CONTACT_EMAIL = "sales@nusakado.id";
+export const CONTACT_EMAIL = "sales@nusakadomalang.vercel.app";
 
 export function buildProductJsonLd(product: Product) {
   const lowPrice = getLowestUnitPrice(product.tieredPricing);
