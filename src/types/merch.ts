@@ -89,6 +89,7 @@ export interface ArticleSection {
   bullets?: { label?: string; text: string }[];
   ordered?: { label?: string; text: string }[];
   secondaryParagraph?: string;
+  relatedArticleSlug?: string;
 }
 
 export interface ArticleFaq {
@@ -117,6 +118,7 @@ export interface Article {
   highlights: string[];
   faqs: ArticleFaq[];
   conclusion: string;
+  recommendedArticleSlug?: string;
   relatedProductSlug?: string;
 }
 

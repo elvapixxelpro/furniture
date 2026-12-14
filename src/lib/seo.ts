@@ -48,7 +48,7 @@ export function buildArticleJsonLd(article: Article) {
       dateModified: article.lastUpdated,
       datePublished: article.lastUpdated,
       author: {
-        "@type": "Organization",
+        "@type": "Person",
         name: article.author,
       },
       publisher: {

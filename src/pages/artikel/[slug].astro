@@ -1,10 +1,12 @@
 ---
 import {
   ArrowRight,
+  BookOpen,
   Calendar,
   CheckCircle2,
   Clock,
   HelpCircle,
+  List,
   ShieldCheck,
   UserCheck,
 } from "lucide-react";
@@ -25,8 +27,50 @@ const { article } = Astro.props;
 const relatedProduct = article.relatedProductSlug
   ? getProductBySlug(article.relatedProductSlug)
   : undefined;
-const otherArticles = ARTICLES.filter((a) => a.slug !== article.slug);
+const recommendedArticle =
+  (article.recommendedArticleSlug
+    ? ARTICLES.find((a) => a.slug === article.recommendedArticleSlug)
+    : undefined) ?? ARTICLES.find((a) => a.slug !== article.slug);
+const midIndex = Math.max(0, Math.floor(article.sections.length / 2) - 1);
 const schemas = buildArticleJsonLd(article);
+
+/** Memecah paragraf panjang menjadi beberapa paragraf pendek agar lebih nyaman dibaca. */
+function splitLongParagraphs(text: string): string[] {
+  const blocks = text
+    .split(/\n{2,}/)
+    .map((b) => b.trim())
+    .filter(Boolean);
+  const result: string[] = [];
+
+  for (const block of blocks) {
+    if (block.length <= 230) {
+      result.push(block);
+      continue;
+    }
+
+    const sentences = block.split(/(?<=[.!?])\s+(?=[A-Z0-9])/);
+    if (sentences.length <= 1) {
+      result.push(block);
+      continue;
+    }
+
+    let current = "";
+    for (const sentence of sentences) {
+      const candidate = current ? `${current} ${sentence}` : sentence;
+      if (current && candidate.length > 230) {
+        result.push(current);
+        current = sentence;
+      } else {
+        current = candidate;
+      }
+    }
+    if (current) {
+      result.push(current);
+    }
+  }
+
+  return result;
+}
 ---
 
 <BaseLayout
@@ -41,16 +85,16 @@ const schemas = buildArticleJsonLd(article);
     ))}
   </Fragment>
 
-  <div class="mx-auto max-w-4xl px-5 py-10 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-6xl px-5 py-10 sm:px-6 lg:px-8">
     <Breadcrumb
       items={[
-        { label: "Artikel & Panduan", href: "/artikel" },
-        { label: article.category },
+        { label: "Artikel", href: "/artikel" },
         { label: article.title },
       ]}
     />
 
-    <article class="mt-6 overflow-hidden rounded-3xl border border-[#c5c598]/70 bg-white shadow-sm">
+    <div class="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start">
+      <article class="min-w-0 overflow-hidden rounded-3xl border border-[#c5c598]/70 bg-white shadow-sm">
       <div class="aspect-[16/9] overflow-hidden bg-[#f5eecd] lg:max-h-[440px]">
         <img
           src={article.coverImage}
@@ -75,9 +119,13 @@ const schemas = buildArticleJsonLd(article);
         <h1 class="mt-4 text-2xl font-extrabold leading-tight text-[#4c392d] sm:text-4xl">
           {article.title}
         </h1>
-        <p class="mt-4 text-sm leading-relaxed text-[#654d3e] sm:text-base">
-          {article.excerpt}
-        </p>
+        <div class="mt-4 space-y-3">
+          {splitLongParagraphs(article.excerpt).map((paragraph) => (
+            <p class="text-sm leading-relaxed text-[#654d3e] sm:text-base">
+              {paragraph}
+            </p>
+          ))}
+        </div>
 
         <!-- Author & Reviewer Strip -->
         <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-[#c5c598]/40 py-3 text-xs text-[#755a49]">
@@ -91,12 +139,9 @@ const schemas = buildArticleJsonLd(article);
           </span>
         </div>
 
-        <!-- Ringkasan Inti -->
+        <!-- Penjelasan Inti Artikel -->
         <div class="mt-6 rounded-2xl border border-[#c5c598]/70 bg-[#fcfaf2] p-5 sm:p-6">
-          <h2 class="text-sm font-bold uppercase tracking-wide text-[#4c392d]">
-            Ringkasan Inti
-          </h2>
-          <ul class="mt-3 space-y-2.5 text-sm leading-relaxed text-[#654d3e]">
+          <ul class="space-y-2.5 text-sm leading-relaxed text-[#654d3e]">
             {article.highlights.map((item) => (
               <li class="flex items-start gap-2.5">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#717444]" />
@@ -106,80 +151,130 @@ const schemas = buildArticleJsonLd(article);
           </ul>
         </div>
 
-        <!-- Main Article Sections -->
+        <!-- Main Article Sections + Rekomendasi Artikel di Tengah Artikel -->
         <div class="mt-8 space-y-8">
-          {article.sections.map((sec, idx) => (
-            <section class="space-y-3">
-              <h2 class="text-lg font-extrabold text-[#4c392d] sm:text-2xl">
-                {sec.heading}
-              </h2>
-              {sec.body && (
-                <p class="text-sm leading-relaxed text-[#654d3e] sm:text-base">
-                  {sec.body}
-                </p>
-              )}
-              {sec.secondaryParagraph && (
-                <p class="text-sm leading-relaxed text-[#654d3e] sm:text-base">
-                  {sec.secondaryParagraph}
-                </p>
-              )}
-
-              {sec.bullets && (
-                <ul class="space-y-2.5 pt-1 text-sm leading-relaxed text-[#654d3e] sm:text-base">
-                  {sec.bullets.map((b) => (
-                    <li class="flex items-start gap-2.5">
-                      <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8d9059]"></span>
-                      <span>
-                        {b.label && (
-                          <strong class="text-[#4c392d]">{b.label}: </strong>
-                        )}
-                        {b.text}
-                      </span>
-                    </li>
+          {article.sections.map((sec, idx) => {
+            const linkedArticle = sec.relatedArticleSlug
+              ? ARTICLES.find((a) => a.slug === sec.relatedArticleSlug && a.slug !== article.slug)
+              : undefined;
+            return (
+              <>
+                <section id={`bagian-${idx + 1}`} class="scroll-mt-24 space-y-3">
+                <h2 class="text-lg font-extrabold text-[#4c392d] sm:text-2xl">
+                  {sec.heading}
+                </h2>
+                {sec.body &&
+                  splitLongParagraphs(sec.body).map((paragraph) => (
+                    <p class="text-sm leading-relaxed text-[#654d3e] sm:text-base">
+                      {paragraph}
+                    </p>
                   ))}
-                </ul>
-              )}
-
-              {sec.ordered && (
-                <ol class="space-y-3 pt-1 text-sm leading-relaxed text-[#654d3e] sm:text-base">
-                  {sec.ordered.map((o, stepIdx) => (
-                    <li class="flex items-start gap-3 rounded-xl border border-[#c5c598]/40 bg-[#fcfaf2] p-3.5">
-                      <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#654d3e] font-mono text-xs font-bold text-[#f5eecd]">
-                        {stepIdx + 1}
-                      </span>
-                      <span>
-                        {o.label && (
-                          <strong class="text-[#4c392d]">{o.label}: </strong>
-                        )}
-                        {o.text}
-                      </span>
-                    </li>
+                {sec.secondaryParagraph &&
+                  splitLongParagraphs(sec.secondaryParagraph).map((paragraph) => (
+                    <p class="text-sm leading-relaxed text-[#654d3e] sm:text-base">
+                      {paragraph}
+                    </p>
                   ))}
-                </ol>
-              )}
 
-              {idx === 1 && article.secondaryImage && (
-                <figure class="my-6 overflow-hidden rounded-2xl border border-[#c5c598]/70 bg-[#fcfaf2]">
-                  <div class="aspect-[16/9] overflow-hidden bg-[#f5eecd]">
-                    <img
-                      src={article.secondaryImage.src}
-                      alt={article.secondaryImage.alt}
-                      loading="lazy"
-                      class="h-full w-full object-cover"
-                    />
+                {sec.bullets && (
+                  <ul class="space-y-2.5 pt-1 text-sm leading-relaxed text-[#654d3e] sm:text-base">
+                    {sec.bullets.map((b) => (
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8d9059]"></span>
+                        <span>
+                          {b.label && (
+                            <strong class="text-[#4c392d]">{b.label}: </strong>
+                          )}
+                          {b.text}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {sec.ordered && (
+                  <ol class="space-y-3 pt-1 text-sm leading-relaxed text-[#654d3e] sm:text-base">
+                    {sec.ordered.map((o, stepIdx) => (
+                      <li class="flex items-start gap-3 rounded-xl border border-[#c5c598]/40 bg-[#fcfaf2] p-3.5">
+                        <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#654d3e] font-mono text-xs font-bold text-[#f5eecd]">
+                          {stepIdx + 1}
+                        </span>
+                        <span>
+                          {o.label && (
+                            <strong class="text-[#4c392d]">{o.label}: </strong>
+                          )}
+                          {o.text}
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+
+                {linkedArticle && (
+                  <p class="pt-1 text-sm text-[#654d3e]">
+                    Baca juga:{" "}
+                    <a
+                      href={`/artikel/${linkedArticle.slug}`}
+                      class="font-bold text-[#717444] underline decoration-[#8d9059]/60 underline-offset-2 transition hover:text-[#4c392d]"
+                    >
+                      {linkedArticle.title}
+                    </a>
+                  </p>
+                )}
+
+                {idx === 1 && article.secondaryImage && (
+                  <figure class="my-6 overflow-hidden rounded-2xl border border-[#c5c598]/70 bg-[#fcfaf2]">
+                    <div class="aspect-[16/9] overflow-hidden bg-[#f5eecd]">
+                      <img
+                        src={article.secondaryImage.src}
+                        alt={article.secondaryImage.alt}
+                        loading="lazy"
+                        class="h-full w-full object-cover"
+                      />
+                    </div>
+                    <figcaption class="px-4 py-3 text-center text-xs text-[#755a49]">
+                      {article.secondaryImage.alt}
+                    </figcaption>
+                  </figure>
+                )}
+              </section>
+
+              {idx === midIndex && recommendedArticle && (
+                <aside class="my-8 rounded-2xl border border-[#c5c598] bg-[#f5eecd]/60 p-5 sm:p-6">
+                  <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#654d3e]">
+                    <BookOpen className="h-4 w-4 text-[#717444]" />
+                    Rekomendasi Artikel Terkait
                   </div>
-                  <figcaption class="px-4 py-3 text-xs text-[#755a49]">
-                    {article.secondaryImage.alt}
-                  </figcaption>
-                </figure>
+                  <a
+                    href={`/artikel/${recommendedArticle.slug}`}
+                    class="group mt-4 flex items-center gap-4 rounded-xl border border-[#c5c598]/70 bg-white p-3.5 transition hover:border-[#8d9059] hover:shadow-sm sm:p-4"
+                  >
+                    <img
+                      src={recommendedArticle.coverImage}
+                      alt={recommendedArticle.coverAlt}
+                      loading="lazy"
+                      class="h-16 w-24 shrink-0 rounded-lg object-cover sm:h-20 sm:w-28"
+                    />
+                    <div class="min-w-0 flex-1">
+                      <h3 class="line-clamp-2 text-sm font-bold leading-snug text-[#4c392d] group-hover:text-[#717444] sm:text-base">
+                        {recommendedArticle.title}
+                      </h3>
+                      <span class="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[#717444]">
+                        Baca Artikel
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </a>
+                </aside>
               )}
-            </section>
-          ))}
+              </>
+            );
+          })}
         </div>
 
         <!-- FAQ Section -->
         {article.faqs.length > 0 && (
-          <section class="mt-10 border-t border-[#c5c598]/50 pt-8">
+          <section id="faq-artikel" class="mt-10 scroll-mt-24 border-t border-[#c5c598]/50 pt-8">
             <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#717444]">
               <HelpCircle className="h-4 w-4" />
               FAQ Artikel
@@ -193,14 +288,18 @@ const schemas = buildArticleJsonLd(article);
           </section>
         )}
 
-        <!-- Kesimpulan Praktis -->
-        <section class="mt-8 rounded-2xl border border-[#c5c598] bg-[#f5eecd]/70 p-5 sm:p-6">
+        <!-- Kesimpulan -->
+        <section id="kesimpulan" class="mt-8 scroll-mt-24 rounded-2xl border border-[#c5c598] bg-[#f5eecd]/70 p-5 sm:p-6">
           <h2 class="text-base font-extrabold text-[#4c392d] sm:text-lg">
-            Kesimpulan Praktis
+            Kesimpulan
           </h2>
-          <p class="mt-2 text-sm leading-relaxed text-[#654d3e] sm:text-base">
-            {article.conclusion}
-          </p>
+          <div class="mt-2 space-y-3">
+            {splitLongParagraphs(article.conclusion).map((paragraph) => (
+              <p class="text-sm leading-relaxed text-[#654d3e] sm:text-base">
+                {paragraph}
+              </p>
+            ))}
+          </div>
         </section>
 
         <!-- Related Product CTA -->
@@ -227,32 +326,57 @@ const schemas = buildArticleJsonLd(article);
             </div>
           </div>
         )}
-
-        <!-- Baca Juga Artikel Lainnya (Pilar <-> Cluster Linking) -->
-        <section class="mt-10 border-t border-[#c5c598]/50 pt-8">
-          <h2 class="text-lg font-extrabold text-[#4c392d]">
-            Baca Juga Panduan Souvenir Custom Lainnya
-          </h2>
-          <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {otherArticles.map((other) => (
-              <a
-                href={`/artikel/${other.slug}`}
-                class="group flex flex-col justify-between rounded-2xl border border-[#c5c598]/70 bg-[#fcfaf2] p-4 transition hover:border-[#8d9059] hover:bg-white"
-              >
-                <div>
-                  <h3 class="text-sm font-bold leading-snug text-[#4c392d] group-hover:text-[#717444]">
-                    {other.title}
-                  </h3>
-                </div>
-                <span class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#717444]">
-                  Baca Panduan
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </span>
-              </a>
-            ))}
-          </div>
-        </section>
       </div>
     </article>
+
+    <!-- Sidebar Daftar Isi -->
+    <aside class="order-first rounded-2xl border border-[#c5c598]/70 bg-white p-5 shadow-sm lg:sticky lg:top-24 lg:order-last">
+      <div class="flex items-center gap-2 border-b border-[#c5c598]/50 pb-3 text-xs font-bold uppercase tracking-wider text-[#654d3e]">
+        <List className="h-4 w-4 text-[#717444]" />
+        Daftar Isi
+      </div>
+      <nav aria-label="Daftar isi artikel" class="mt-3">
+        <ol class="space-y-1.5 text-xs sm:text-sm">
+          {article.sections.map((sec, idx) => (
+            <li>
+              <a
+                href={`#bagian-${idx + 1}`}
+                class="flex items-start gap-2 rounded-lg px-2.5 py-1.5 font-medium leading-snug text-[#654d3e] transition hover:bg-[#f5eecd]/70 hover:text-[#4c392d]"
+              >
+                <span class="shrink-0 font-mono text-xs font-bold text-[#717444]">
+                  {idx + 1}.
+                </span>
+                <span>{sec.heading}</span>
+              </a>
+            </li>
+          ))}
+          {article.faqs.length > 0 && (
+            <li>
+              <a
+                href="#faq-artikel"
+                class="flex items-start gap-2 rounded-lg px-2.5 py-1.5 font-medium leading-snug text-[#654d3e] transition hover:bg-[#f5eecd]/70 hover:text-[#4c392d]"
+              >
+                <span class="shrink-0 font-mono text-xs font-bold text-[#717444]">
+                  {article.sections.length + 1}.
+                </span>
+                <span>Pertanyaan yang Sering Diajukan (FAQ)</span>
+              </a>
+            </li>
+          )}
+          <li>
+            <a
+              href="#kesimpulan"
+              class="flex items-start gap-2 rounded-lg px-2.5 py-1.5 font-medium leading-snug text-[#654d3e] transition hover:bg-[#f5eecd]/70 hover:text-[#4c392d]"
+            >
+              <span class="shrink-0 font-mono text-xs font-bold text-[#717444]">
+                {article.sections.length + (article.faqs.length > 0 ? 2 : 1)}.
+              </span>
+              <span>Kesimpulan</span>
+            </a>
+          </li>
+        </ol>
+      </nav>
+    </aside>
+    </div>
   </div>
 </BaseLayout>

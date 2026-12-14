@@ -44,7 +44,7 @@ export function ArticleCatalogClient({ articles }: ArticleCatalogClientProps) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Cari panduan souvenir custom Malang, cara pesan, tumbler, atau gift custom..."
+            placeholder="Cari artikel souvenir custom Malang, cara pesan, tumbler, atau gift custom..."
             aria-label="Cari artikel blog"
             className="min-w-0 w-full py-2 text-sm text-[#4c392d] placeholder:text-[#755a49]/70 focus:outline-none"
           />
@@ -117,7 +117,6 @@ export function ArticleCatalogClient({ articles }: ArticleCatalogClientProps) {
                 <img
                   src={art.coverImage}
                   alt={art.coverAlt}
-                  loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
               </a>
@@ -146,7 +145,7 @@ export function ArticleCatalogClient({ articles }: ArticleCatalogClientProps) {
                     href={`/artikel/${art.slug}`}
                     className="inline-flex items-center gap-1 text-xs font-bold text-[#717444] hover:text-[#4c392d]"
                   >
-                    Baca Panduan
+                    Baca Artikel
                     <ArrowRight className="h-3.5 w-3.5" />
                   </a>
                 </div>
