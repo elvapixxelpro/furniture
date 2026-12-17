@@ -2348,6 +2348,289 @@ export const ARTICLES: Article[] = [
     recommendedArticleSlug: "ide-paket-gift-custom-malang",
     relatedProductSlug: "tumbler-vacuum-stainless-grafir-500ml",
   },
+  {
+    id: "art-pilar-5",
+    slug: "gift-custom-nama-malang",
+    title: "Rekomendasi Gift Custom Nama Malang untuk Hadiah Kantor, Wisuda, dan Acara Spesial",
+    metaTitle: "Rekomendasi Gift Custom Nama Malang yang Elegan dan Awet",
+    metaDescription:
+      "Temukan rekomendasi gift custom nama Malang seperti tumbler grafir, notebook emboss, dan pulpen ukir nama untuk kantor, wisuda, serta acara spesial. Pesan sekarang.",
+    focusKeyphrase: "gift custom nama malang",
+    category: "Inspirasi Event",
+    readTime: "8 menit baca",
+    author: "Elvatania Azzahra Kurnia",
+    reviewedBy: "Konsultan Produksi Kreatif dan Merchandise Malang",
+    lastUpdated: "2026-12-17",
+    schemaTypes: ["Article", "ItemList", "FAQPage"],
+    coverImage: "/images/gift-custom-nama-malang-tumbler.jpg",
+    coverAlt: "Tumbler stainless dengan ukiran grafir laser nama sebagai pilihan gift custom nama Malang",
+    secondaryImage: {
+      src: "/images/paket-gift-custom-nama-notebook.jpg",
+      alt: "Paket buku agenda kulit sintetis emboss nama dan pulpen logam ukir nama",
+    },
+    excerpt:
+      "Gift custom nama Malang yang paling direkomendasikan meliputi tumbler stainless grafir nama, notebook kulit emboss, pulpen logam ukir nama, dan pouch serbaguna yang fungsional serta personal.",
+    highlights: [
+      "Menambahkan nama masing-masing penerima pada cendera mata menciptakan ikatan emosional yang jauh lebih kuat dibandingkan hadiah massal berlogo standar.",
+      "Menurut laporan riset Deloitte Consumer Review mengenai personalisasi produk, sekitar 36 persen konsumen menyatakan minat tinggi terhadap barang yang dipersonalisasi dan bersedia menjaganya lebih lama.",
+      "Data Badan Pusat Statistik (BPS) Provinsi Jawa Timur tahun 2024 mencatat sektor ekonomi kreatif serta usaha pengolahan skala kecil menengah di Malang Raya terus tumbuh menopang layanan personalisasi produk lokal.",
+      "Pemilihan teknik grafir laser, bordir komputer, atau emboss panas sangat menentukan ketajaman huruf nama agar tidak mudah pudar saat dipakai harian.",
+      "Menyiapkan daftar ejaan nama dalam lembar kerja digital yang rapi mencegah kesalahan ketik saat memesan gift custom nama dalam jumlah puluhan hingga ratusan unit.",
+    ],
+    sections: [
+      {
+        heading: "Apa Itu Gift Custom Nama Malang dan Mengapa Nilai Apresiasinya Lebih Tinggi?",
+        body: "Gift custom nama Malang adalah layanan pembuatan hadiah personal dengan ukiran, bordir, atau cetakan nama individu penerima yang dikerjakan oleh vendor kreatif lokal Malang Raya.\\n\\nDi Kota Malang, Kabupaten Malang, dan Kota Batu, kebutuhan akan hadiah yang terasa istimewa terus meningkat, mulai dari kado wisuda mahasiswa, apresiasi karyawan, hingga bingkisan tamu VIP instansi.\\n\\nBerbeda dari souvenir custom Malang biasa yang seluruh unitnya seragam, gift custom nama menghadirkan sentuhan eksklusif karena setiap barang dibuat khusus bagi satu orang.",
+        secondaryParagraph:
+          "Efektivitas personalisasi ini didukung oleh data riset pasar. Laporan Deloitte Consumer Review menunjukkan bahwa sekitar 36 persen konsumen sangat menghargai produk yang dipersonalisasi dan cenderung lebih jarang membuang atau menelantarkannya.\\n\\nDi tingkat regional, data Badan Pusat Statistik (BPS) Provinsi Jawa Timur periode 2024 menunjukkan bahwa ekosistem industri kreatif dan jasa percetakan di kawasan Malang Raya terus berkembang sehingga kini mampu melayani personalisasi nama secara cepat dan presisi.\\n\\nMemesan langsung dari penyedia lokal di Malang juga mempermudah komunikasi revisi ejaan nama, pengecekan sampel fisik secara langsung, serta penghematan biaya pengiriman.",
+      },
+      {
+        heading: "Apa Saja Rekomendasi Gift Custom Nama Malang yang Paling Diminati Saat Ini?",
+        body: "Rekomendasi gift custom nama Malang yang paling diminati mencakup tumbler vakum grafir nama, buku agenda kulit sintetis, pulpen logam ukir, pouch organizer bordir, dan paket kotak eksklusif.",
+        secondaryParagraph:
+          "Memilih barang yang berguna setiap hari memastikan nama penerima dan kesan baik dari acara Anda selalu terlihat dalam jangka panjang.",
+        ordered: [
+          {
+            label: "Tumbler Stainless Steel Grafir Laser Nama",
+            text: "Tumbler vakum berbahan baja nirkarat tipe 304 menjadi primadona gift custom Malang karena sangat relevan dengan udara sejuk Kota Malang dan Kota Batu.\\n\\nProses grafir laser mengukir nama penerima serta logo kecil instansi langsung ke permukaan logam sehingga hasilnya halus, permanen, dan mustahil terkelupas saat dicuci.\\n\\nSelain tahan panas dan dingin selama berjam-jam, penempatan nama secara vertikal dengan jenis huruf minimalis membuat tampilan botol terlihat sangat modern.",
+          },
+          {
+            label: "Buku Agenda dan Notebook Sampul Kulit Sintetis",
+            text: "Untuk hadiah wisuda, seminar eksekutif, maupun perlengkapan kerja karyawan baru, buku agenda bersampul kulit sintetis berukir nama adalah pilihan aman dan berkelas.\\n\\nNama penerima dapat diaplikasikan menggunakan teknik emboss panas, foil emas atau perak, maupun cetak UV timbul di pojok kanan bawah sampul.\\n\\nPadukan buku catatan ini dengan pulpen logam berukir nama yang sama agar tampil serasi di atas meja kerja.",
+          },
+          {
+            label: "Pulpen Logam Eksekutif Ukir Nama",
+            text: "Pulpen berbadan logam dengan mekanisme putar atau tutup magnet memberikan kesan profesional tinggi meski dimensinya ringkas.\\n\\nUkiran nama presisi di bagian badan pulpen menjadikannya kado favorit untuk dosen pembimbing, pimpinan instansi, pembicara seminar, hingga mitra bisnis.\\n\\nAgar tampil makin layak sebagai hadiah, pulpen logam biasanya dikemas dalam kotak beludru atau kotak keras berwarna hitam pekat.",
+          },
+          {
+            label: "Pouch Kulit Sintetis dan Totebag Kanvas Bordir Nama",
+            text: "Pouch penyimpan pengisi daya dan perlengkapan perjalanan sangat disukai pekerja muda serta mahasiswa dengan mobilitas tinggi.\\n\\nPada bahan kain kanvas tebal atau cordura, penambahan inisial atau nama penerima memakai bordir komputer memberikan tekstur rapi yang awet dicuci berulang kali.",
+          },
+          {
+            label: "Paket Gift Set Hardbox Personal untuk Acara Spesial",
+            text: "Jika Anda ingin memberikan kesan mewah sekaligus lengkap, gabungkan dua hingga tiga produk seperti tumbler, buku catatan, dan pulpen dalam satu kotak hardbox bersekat busa.\\n\\nBagian tutup luar kotak maupun kartu ucapan di dalamnya juga dapat dicetak nama masing-masing tamu undangan agar pengalaman membuka hadiah terasa semakin berkesan.",
+          },
+        ],
+        relatedArticleSlug: "ide-paket-gift-custom-malang",
+      },
+      {
+        heading: "Teknik Cetak Apa yang Paling Tepat untuk Gift Custom Nama Malang?",
+        body: "Teknik cetak paling tepat untuk gift custom nama Malang adalah grafir laser untuk logam dan kayu, bordir komputer untuk kain tebal, cetak UV untuk warna penuh, serta emboss untuk kulit sintetis.",
+        secondaryParagraph:
+          "Setiap teknik memiliki keunggulan berbeda sesuai permukaan produk dan jumlah pesanan.",
+        bullets: [
+          {
+            text: "Grafir laser sangat unggul untuk personalisasi nama satuan maupun ratusan unit berbeda karena mesin langsung membaca daftar teks digital tanpa perlu membuat cetakan film terpisah.",
+          },
+          {
+            text: "Cetak digital UV cocok apabila Anda ingin memadukan tulisan nama penerima bersama ilustrasi berwarna penuh atau logo bergradasi pada permukaan akrilik, plastik keras, maupun botol.",
+          },
+          {
+            text: "Bordir komputer direkomendasikan untuk handuk, topi, jaket, dan tas kanvas tebal agar tulisan nama memiliki dimensi benang yang kokoh dan tidak retak.",
+          },
+          {
+            text: "Emboss atau foil stamping paling cocok pada sampul buku agenda kulit sintetis dan dompet kartu untuk menghasilkan kesan mewah tanpa tinta mencolok.",
+          },
+        ],
+        relatedArticleSlug: "tips-souvenir-awet-custom-nama",
+      },
+      {
+        heading: "Bagaimana Langkah Pesan Gift Custom Nama Malang Tanpa Salah Ejaan?",
+        body: "Langkah pesan gift custom nama Malang dimulai dari pemilihan produk, penyusunan daftar nama dalam tabel rapi, pemilihan jenis huruf yang terbaca jelas, persetujuan tata letak, hingga pengecekan akhir.",
+        secondaryParagraph:
+          "Karena setiap unit memiliki teks yang berbeda, ketelitian data sejak awal merupakan kunci utama agar produksi berjalan mulus tanpa revisi berulang.",
+        ordered: [
+          {
+            text: "Tentukan jenis barang, warna dasar produk, dan jumlah pesanan terlebih dahulu, termasuk menanyakan apakah vendor melayani pemesanan satuan atau minimal 10 hingga 20 unit.",
+          },
+          {
+            text: "Susun seluruh daftar nama penerima secara rapi dalam berkas Excel atau dokumen teks, periksa ulang huruf kapital, gelar akademis, serta ejaan tanda baca sebelum dikirim ke vendor.",
+          },
+          {
+            text: "Pilih jenis huruf yang bersih dan mudah dibaca, seperti sans-serif modern atau serif elegan, lalu hindari huruf sambung terlalu tipis yang sulit terbaca jika diukir kecil.",
+          },
+          {
+            text: "Minta gambar simulasi tata letak digital untuk memastikan ukuran teks, posisi nama, dan keseimbangan proporsi terhadap logo acara sudah sesuai keinginan.",
+          },
+          {
+            text: "Lakukan pembayaran uang muka sesuai kesepakatan tertulis dan minta dokumentasi foto hasil jadi sebelum pengiriman atau pengambilan langsung di workshop Malang.",
+          },
+        ],
+        relatedArticleSlug: "cara-pesan-souvenir-custom-malang-aman",
+      },
+      {
+        heading: "Kesalahan Umum Apa yang Harus Dihindari Saat Pesan Gift Custom Nama?",
+        body: "Kesalahan umum saat pesan gift custom nama meliputi salah ketik ejaan nama penerima, memakai huruf terlalu rumit, mengirim daftar nama lewat pesan terpisah, serta memesan terlalu mendadak.",
+        secondaryParagraph:
+          "Menghindari empat kesalahan berikut akan melindungi reputasi Anda sebagai pemberi hadiah.",
+        bullets: [
+          {
+            text: "Mengirimkan daftar puluhan nama melalui pesan chat yang terpotong-potong sehingga berisiko ada nama yang terlewat atau tertukar saat disalin oleh operator mesin cetak.",
+          },
+          {
+            text: "Memasukkan nama lengkap beserta gelar yang terlalu panjang pada bidang cetak sempit seperti badan pulpen, sehingga huruf menjadi sangat kecil dan sulit terbaca.",
+          },
+          {
+            text: "Tidak mengonfirmasi stok warna produk untuk setiap penerima sebelum mengunci desain, padahal warna netral seperti hitam atau biru dongker sering cepat habis pada musim wisuda di Malang.",
+          },
+          {
+            text: "Melewatkan pengecekan label nama pada bagian luar kotak kemasan, sehingga panitia kesulitan membagikan hadiah saat hari acara tanpa membuka kotak satu per satu.",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Apakah gift custom nama Malang bisa dipesan satuan tanpa minimal order?",
+        answer:
+          "Ya, beberapa vendor di Malang melayani pemesanan satuan untuk produk siap stok yang menggunakan teknik grafir laser atau cetak UV seperti tumbler, pulpen logam, dan gantungan kunci, dengan harga satuan berbeda dari tarif grosir.",
+      },
+      {
+        question: "Berapa lama waktu pengerjaan gift custom nama di Malang?",
+        answer:
+          "Estimasi waktu pengerjaan umumnya berkisar antara 2 hingga 5 hari kerja untuk pesanan satuan atau di bawah 20 unit, dan sekitar 7 hingga 14 hari kerja untuk pesanan 50 hingga 200 unit lengkap dengan kotak kemasan.",
+      },
+      {
+        question: "Apakah nama setiap penerima boleh berbeda-beda dalam satu kali pemesanan?",
+        answer:
+          "Ya, seluruh produk yang diproses menggunakan mesin grafir laser dan cetak digital UV memungkinkan setiap unit mencantumkan nama individu yang berbeda tanpa biaya pembuatan cetakan film tambahan.",
+      },
+      {
+        question: "Bagaimana cara agar panitia tidak bingung membagikan kotak gift custom nama saat acara?",
+        answer:
+          "Mintalah vendor menempelkan stiker label kecil bertuliskan nama penerima di sisi luar kotak kemasan atau membungkusnya dengan plastik bening sehingga panitia mudah mencocokkan barang tanpa membuka segel kotak.",
+      },
+      {
+        question: "Jenis huruf apa yang paling bagus untuk grafir nama pada tumbler dan pulpen?",
+        answer:
+          "Jenis huruf sans-serif bersih seperti Montserrat atau Open Sans sangat bagus untuk kesan profesional, sedangkan huruf serif atau tulisan tangan sederhana yang tidak terlalu tipis cocok untuk hadiah wisuda dan kado personal.",
+      },
+    ],
+    conclusion:
+      "Memilih gift custom nama Malang memberikan sentuhan personal yang meningkatkan nilai apresiasi sekaligus memperpanjang masa pakai hadiah bagi penerimanya.\\n\\nPadukan produk fungsional seperti tumbler stainless, notebook kulit sintetis, atau pulpen logam dengan teknik cetak permanen seperti grafir laser dan emboss agar tampilan nama selalu rapi.\\n\\nPastikan daftar ejaan nama sudah diperiksa berulang kali dalam berkas rapi dan lakukan pemesanan lebih awal agar hasil produksi tiba tepat waktu tanpa kesalahan.",
+    recommendedArticleSlug: "tips-souvenir-awet-custom-nama",
+    relatedProductSlug: "tumbler-vacuum-stainless-grafir-500ml",
+  },
+  {
+    id: "art-cluster-8",
+    slug: "tips-souvenir-awet-custom-nama",
+    title: "Tips Souvenir Awet agar Cetakan Nama dan Material Gift Custom Tahan Lama",
+    metaTitle: "Tips Souvenir Awet agar Gift Custom Nama Tahan Bertahun",
+    metaDescription:
+      "Pelajari tips souvenir awet agar ukiran nama dan bahan gift custom Malang tidak mudah luntur, retak, atau berjamur. Cek cara memilih serta merawatnya sekarang.",
+    focusKeyphrase: "tips souvenir awet",
+    category: "Teknik Cetak",
+    readTime: "7 menit baca",
+    author: "Elvatania Azzahra Kurnia",
+    reviewedBy: "Konsultan Produksi Kreatif dan Merchandise Malang",
+    lastUpdated: "2026-12-17",
+    schemaTypes: ["Article", "HowTo", "FAQPage"],
+    coverImage: "/images/tips-souvenir-awet-ukiran-nama.jpg",
+    coverAlt: "Detail ketajaman ukiran grafir laser nama pada permukaan logam sebagai standar tips souvenir awet",
+    secondaryImage: {
+      src: "/images/cara-merawat-souvenir-custom-malang.jpg",
+      alt: "Perawatan lembut pada tumbler grafir, tas kanvas, dan buku catatan kulit agar tetap awet",
+    },
+    excerpt:
+      "Menerapkan tips souvenir awet berfokus pada pemilihan bahan dasar tebal anti karat, penggunaan teknik cetak permanen seperti grafir laser atau bordir, serta perawatan lembut sesuai jenis material.",
+    highlights: [
+      "Menurut laporan Promotional Products Association International (PPAI) tahun 2023, sekitar 81 persen konsumen menyimpan cendera mata lebih dari satu tahun apabila produknya awet dan bermanfaat harian.",
+      "Pemilihan metode cetak yang menyatu dengan permukaan benda, seperti grafir laser dan emboss panas, mencegah tulisan nama retak atau terkelupas akibat gesekan.",
+      "Udara sejuk dan lembap di Malang Raya menuntut pemilihan logam baja nirkarat tahan karat serta penyimpanan produk kulit sintetis di ruang bersirkulasi udara baik.",
+      "Pengecekan sampel fisik sebelum produksi massal memastikan kekuatan jahitan, kerapatan segel botol, dan kerapian hasil ukiran nama.",
+    ],
+    sections: [
+      {
+        heading: "Mengapa Ketahanan Cetakan Nama Menjadi Kunci Utama Tips Souvenir Awet?",
+        body: "Ketahanan cetakan nama menjadi kunci utama tips souvenir awet karena hadiah personal kehilangan nilai eksklusifnya apabila huruf nama memudar atau terkelupas dalam waktu singkat.\\n\\nKetika seseorang menerima cendera mata bertuliskan namanya sendiri, barang tersebut cenderung dipakai lebih sering dibandingkan benda polos biasa.\\n\\nBerdasarkan studi Promotional Products Association International (PPAI) tahun 2023, sekitar 81 persen penerima produk promosi mempertahankan barang tersebut lebih dari satu tahun jika mutu fisik dan kegunaannya baik.",
+        secondaryParagraph:
+          "Frekuensi pemakaian yang tinggi berarti permukaan produk akan sering terkena air, sabun, keringat tangan, maupun gesekan di dalam tas.\\n\\nJika Anda sedang memilih jenis produk personal yang tepat untuk acara kantor atau wisuda, selaraskan standar ketahanan ini dengan rekomendasi pada artikel gift custom nama Malang.",
+        relatedArticleSlug: "gift-custom-nama-malang",
+      },
+      {
+        heading: "Kombinasi Bahan dan Teknik Cetak Apa yang Paling Awet untuk Gift Custom Nama?",
+        body: "Kombinasi paling awet untuk gift custom nama adalah baja nirkarat 304 dengan grafir laser, kain kanvas tebal dengan bordir komputer, serta kulit sintetis tebal dengan emboss panas.",
+        secondaryParagraph:
+          "Mengenali kecocokan bahan sejak awal membantu Anda menghindari penawaran murah yang mengorbankan ketahanan jangka panjang.",
+        ordered: [
+          {
+            text: "Baja nirkarat tipe 304 berstandar aman pangan pada tumbler dan pulpen logam wajib dipadukan dengan grafir laser agar ukiran nama menyatu langsung dengan logam dan tahan pencucian harian.",
+          },
+          {
+            text: "Kain kanvas marsoto, drill tebal, atau cordura pada totebag dan pouch paling awet jika memakai bordir komputer berkerapatan benang tinggi yang tidak akan pudar meski sering dicuci.",
+          },
+          {
+            text: "Kulit sintetis berlapis tebal pada buku agenda dan dompet kartu paling tepat menggunakan teknik cetak tekan emboss atau deboss yang tidak bergantung pada lapisan tinta permukaan.",
+          },
+          {
+            text: "Material akrilik tebal, plastik keras, atau mug keramik yang memerlukan cetakan nama berwarna sebaiknya diproses memakai cetak UV dengan cairan pelapis primer atau teknik sublimasi panas.",
+          },
+        ],
+      },
+      {
+        heading: "Komponen Fisik Apa yang Wajib Diperiksa Sebelum Menyetujui Sampel Produksi?",
+        body: "Komponen fisik yang wajib diperiksa sebelum menyetujui sampel meliputi ketebalan bahan, kerapatan jahitan dalam, kelancaran ritsleting, kerapatan karet tutup botol, dan ketajaman huruf nama.",
+        secondaryParagraph:
+          "Evaluasi menyeluruh pada satu sampel fisik menghindarkan Anda dari cacat massal yang merugikan anggaran acara.",
+        bullets: [
+          {
+            text: "Periksa ketajaman tepi huruf nama pada hasil grafir atau cetak UV. Garis huruf harus rata, tidak kabur, serta simetris terhadap posisi logo utama.",
+          },
+          {
+            text: "Uji fungsi komponen bergerak seperti mekanisme klik pulpen, kelancaran jalur ritsleting pouch, dan kerapatan karet silikon tutup tumbler agar tidak bocor saat diisi air.",
+          },
+          {
+            text: "Pastikan bagian dalam tas atau pouch kain sudah dilapisi kain furing yang dijahit rapi sehingga ujung benang tidak mudah terurai ketika menampung beban berat.",
+          },
+          {
+            text: "Hindari penggunaan stiker tempel biasa untuk menuliskan nama pada benda yang sering dicuci karena perekat stiker mudah melunak terkena air dan kelembapan udara Malang.",
+          },
+        ],
+      },
+      {
+        heading: "Bagaimana Cara Merawat Souvenir Custom Nama Berdasarkan Jenis Bahannya?",
+        body: "Cara merawat souvenir custom nama disesuaikan dengan jenis bahannya, mulai dari mencuci logam dengan spons halus, mengucek kain secara manual, hingga menjaga kulit sintetis tetap kering.",
+        secondaryParagraph:
+          "Menyelipkan kartu petunjuk perawatan ringkas di dalam paket hadiah juga membantu penerima menjaga keawetan cendera mata lebih lama.",
+        bullets: [
+          {
+            text: "Tumbler dan pulpen logam grafir atau cetak UV sebaiknya dicuci memakai spons lembut serta sabun cair netral tanpa sabut kawat kasar agar lapisan cat pelindung luar tetap mulus.",
+          },
+          {
+            text: "Totebag kanvas atau pouch kain bersablon cukup direndam sebentar dalam air dingin bersama detergen lembut tanpa pemutih, dikucek pelan, lalu dijemur di tempat teduh tanpa menyetrika area cetakan secara langsung.",
+          },
+          {
+            text: "Buku agenda dan pouch kulit sintetis cukup dilap berkala menggunakan kain mikrofiber agak lembap, dikeringkan di ruang teduh, dan disimpan di tempat kering bersirkulasi udara baik agar permukaannya tidak retak.",
+          },
+          {
+            text: "Alat makan atau tatakan gelas berbahan kayu dan bambu wajib segera dikeringkan setelah dicuci agar tidak mudah timbul bercak jamur saat musim hujan.",
+          },
+        ],
+        relatedArticleSlug: "tips-pilih-souvenir-custom-malang",
+      },
+    ],
+    faqs: [
+      {
+        question: "Apakah ukiran grafir laser nama pada tumbler bisa berkarat jika sering dicuci?",
+        answer:
+          "Ukiran grafir laser pada tumbler berbahan baja nirkarat tipe 304 tidak akan berkarat meski dicuci setiap hari, selama botol segera dibilas bersih dan dikeringkan dengan baik setelah dipakai.",
+      },
+      {
+        question: "Mana yang lebih awet untuk tulisan nama di totebag antara sablon DTF dan bordir komputer?",
+        answer:
+          "Bordir komputer umumnya lebih awet untuk jangka panjang karena benang terjahit langsung menembus serat kain kanvas sehingga tidak mungkin retak atau mengelupas setelah pencucian berulang.",
+      },
+      {
+        question: "Bagaimana cara menghilangkan bau pabrik pada tumbler atau pouch baru sebelum dipakai?",
+        answer:
+          "Untuk tumbler baru, bilas bagian dalam dengan air hangat bercampur satu sendok teh soda kue lalu bilas bersih, sedangkan pouch kain atau kulit sintetis cukup diangin-anginkan di tempat teduh selama sehari.",
+      },
+    ],
+    conclusion:
+      "Menerapkan tips souvenir awet sejak tahap pemilihan bahan, kecocokan teknik cetak nama, hingga kebiasaan perawatan harian memastikan setiap hadiah personal bertahan selama bertahun-tahun.\\n\\nUtamakan material kokoh seperti baja nirkarat 304, kanvas tebal, dan kulit sintetis berkualitas bersama teknik grafir laser, bordir, atau emboss agar gift custom Malang Anda terus terpakai dan diapresiasi.",
+    recommendedArticleSlug: "gift-custom-nama-malang",
+    relatedProductSlug: "notebook-kulit-pu-a5-pulpen-metal-set",
+  },
 ];
 
 export const ORDER_STEPS = [

@@ -199,12 +199,16 @@ function splitLongParagraphs(text: string): string[] {
                         <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#654d3e] font-mono text-xs font-bold text-[#f5eecd]">
                           {stepIdx + 1}
                         </span>
-                        <span>
-                          {o.label && (
-                            <strong class="text-[#4c392d]">{o.label}: </strong>
-                          )}
-                          {o.text}
-                        </span>
+                        <div class="min-w-0 flex-1 space-y-2">
+                          {o.text.split(/\n{2,}/).map((part, pIdx) => (
+                            <p>
+                              {pIdx === 0 && o.label && (
+                                <strong class="text-[#4c392d]">{o.label}: </strong>
+                              )}
+                              {part}
+                            </p>
+                          ))}
+                        </div>
                       </li>
                     ))}
                   </ol>
