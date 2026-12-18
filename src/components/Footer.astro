@@ -1,5 +1,6 @@
 ---
 import { Gift, Mail, MapPin, MessageCircle, ShieldCheck } from "lucide-react";
+import { WHATSAPP_NUMBER } from "@/lib/seo";
 ---
 
 <footer class="no-print relative overflow-hidden border-t border-[#c5c598]/60 bg-[#654d3e] text-[#f5eecd]">
@@ -72,7 +73,7 @@ import { Gift, Mail, MapPin, MessageCircle, ShieldCheck } from "lucide-react";
           </li>
           <li>
             <a
-              href="https://wa.me/6288989643555"
+              href={`https://wa.me/${WHATSAPP_NUMBER}`}
               target="_blank"
               rel="noopener noreferrer"
               class="mt-1 inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#8d9059] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#717444]"

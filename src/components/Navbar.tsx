@@ -10,6 +10,7 @@ import {
   X,
 } from "lucide-react";
 import { RFQ_CART_EVENT, readRfqCart } from "@/lib/rfqCart";
+import { WHATSAPP_NUMBER, buildWhatsAppUrl } from "@/lib/seo";
 
 const NAV_ITEMS = [
   { label: "Beranda", href: "/" },
@@ -57,7 +58,9 @@ export function Navbar({ currentPath = "/" }: { currentPath?: string }) {
           </div>
           <div className="flex items-center gap-4">
             <a
-              href="https://wa.me/6288989643555?text=Halo%20Sales%20NusaKado%2C%20saya%20ingin%20konsultasi%20kebutuhan%20souvenir%20custom."
+              href={buildWhatsAppUrl(
+                "Halo Sales NusaKado, saya ingin konsultasi kebutuhan souvenir custom."
+              )}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 font-semibold text-[#f5eecd] transition hover:text-[#c5c598]"
@@ -196,7 +199,7 @@ export function Navbar({ currentPath = "/" }: { currentPath?: string }) {
             </a>
             <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <a
-                href="https://wa.me/6288989643555"
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#8d9059] bg-[#f5eecd] px-4 py-2.5 text-sm font-semibold text-[#575933]"
